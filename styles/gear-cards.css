@@ -1,0 +1,143 @@
+/* ===================== CANONICAL GEAR RELIC CARD SYSTEM (SINGLE SOURCE OF TRUTH) ===================== */
+/* Inner safe-area: 168x248px card with 28/19/26px padding -> 130x194px safe content zone */
+.gv-relic-card {
+  position: relative;
+  width: 100%;
+  max-width: 168px;
+  height: 248px;
+  margin: 0 auto;
+  padding: 28px 19px 26px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  background: var(--u-card_tarot_skill_png) center / 100% 100% no-repeat;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  contain: layout style;
+  image-rendering: auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.78));
+  transition: transform 0.14s cubic-bezier(.22,1.28,.36,1), filter 0.14s ease;
+}
+
+/* Card children */
+.gv-relic-ico {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.88));
+}
+.gv-relic-name {
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 96%;
+  color: var(--ink-on-dark);
+  text-align: center;
+  text-shadow: 0 1px 3px #070812;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gv-relic-stat {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  font-weight: 700;
+  color: #66ffb8;
+  text-shadow: 0 1px 2px #070812;
+}
+.gv-merge-wrap {
+  width: 86%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gv-eq-seal {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  padding: 2px 4px;
+  background: var(--gold-deep);
+  color: var(--ink-on-light);
+  font-family: var(--font-pixel);
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border-radius: 1px;
+  box-shadow: 0 0 6px rgba(232, 193, 102, 0.9);
+  z-index: 5;
+}
+
+/* Ordered card states (lowest -> highest priority, zero !important conflicts) */
+.gv-relic-card.merge-ready:not(.locked) {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 9px rgba(93, 242, 255, 0.62));
+}
+.gv-relic-card.equipped:not(.locked) {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 10px rgba(244, 201, 93, 0.65));
+}
+.gv-relic-card.rank-5:not(.locked) {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 10px var(--apex-glow, rgba(255, 224, 120, 0.72)));
+}
+.gv-relic-card.rank-5:not(.locked) .gv-relic-ico {
+  filter: drop-shadow(0 0 6px var(--apex-glow, rgba(255, 224, 120, 0.85))) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+}
+.gv-relic-card.tier-lr_plus:not(.locked) {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 10px rgba(255, 168, 66, 0.56));
+}
+.gv-relic-card.tier-god:not(.locked) {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 13px rgba(255, 242, 166, 0.72)) drop-shadow(0 0 5px rgba(112, 228, 255, 0.48));
+}
+.gv-relic-card:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  filter: brightness(1.12) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.85));
+}
+.gv-relic-card.locked {
+  opacity: 0.88;
+  cursor: not-allowed;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.75));
+}
+.gv-relic-card.locked .gv-relic-ico {
+  filter: brightness(0.38) contrast(1.12) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+}
+
+/* Shared GPU-only diagonal sheen (Rank V, LR+, GOD) */
+.gv-relic-card.rank-5:not(.locked)::after,
+.gv-relic-card.tier-lr_plus:not(.locked)::after,
+.gv-relic-card.tier-god:not(.locked)::after,
+.sv-loot-card.rank-5::after,
+.sv-loot-card.tier-lr_plus::after,
+.sv-loot-card.tier-god::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: var(--sheen-w, 58%);
+  height: 140%;
+  pointer-events: none;
+  z-index: 3;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  background: var(--sheen-bg, linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,246,204,0.14) 30%, rgba(255,255,255,0.36) 50%, rgba(255,246,204,0.14) 70%, rgba(255,255,255,0) 100%));
+  animation: relicSheenSweep var(--sheen-dur, 4.2s) cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+.gv-relic-card.tier-lr_plus:not(.locked)::after,
+.sv-loot-card.tier-lr_plus::after {
+  --sheen-dur: 3.6s;
+  --sheen-bg: linear-gradient(90deg, rgba(255,170,68,0) 0%, rgba(255,136,48,0.22) 24%, rgba(255,232,148,0.46) 50%, rgba(255,136,48,0.22) 76%, rgba(255,170,68,0) 100%);
+}
+.gv-relic-card.tier-god:not(.locked)::after,
+.sv-loot-card.tier-god::after {
+  --sheen-w: 72%;
+  --sheen-dur: 3.1s;
+  --sheen-bg: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(112,228,255,0.28) 20%, rgba(255,252,224,0.54) 44%, rgba(255,242,166,0.42) 56%, rgba(200,152,255,0.28) 78%, rgba(255,255,255,0) 100%);
+}
+.gv-5card-row .gv-relic-card:nth-of-type(2)::after { animation-delay: 0.28s; }
+.gv-5card-row .gv-relic-card:nth-of-type(3)::after { animation-delay: 0.56s; }
+.gv-5card-row .gv-relic-card:nth-of-type(4)::after { animation-delay: 0.84s; }
+.gv-5card-row .gv-relic-card:nth-of-type(5)::after { animation-delay: 1.12s; }
+

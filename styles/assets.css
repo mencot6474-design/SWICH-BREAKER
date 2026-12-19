@@ -1,0 +1,42 @@
+/* Auto-extracted CSS asset custom properties (replaces runtime hydrateCssAssets). */
+:root {
+  --u-btn_crimson_text_png: url("../assets/btn_crimson_text.webp");
+  --u-btn_cyan_text_png: url("../assets/btn_cyan_text.webp");
+  --u-btn_gold_text_png: url("../assets/btn_gold_text.webp");
+  --u-card_grid_common_png: url("../assets/card_grid_common.webp");
+  --u-card_grid_epic_png: url("../assets/card_grid_epic.webp");
+  --u-card_grid_rare_png: url("../assets/card_grid_rare.webp");
+  --u-card_grid_ssr_png: url("../assets/card_grid_ssr.webp");
+  --u-card_list_row_png: url("../assets/card_list_row.webp");
+  --u-card_tarot_skill_png: url("../assets/card_tarot_skill.webp");
+  --u-card_tarot_skill_active_png: url("../assets/card_tarot_skill_active.webp");
+  --u-hero_shrine_bg_png: url("../assets/hero_shrine_bg.webp");
+  --u-hp_bar_boss_frame_png: url("../assets/hp_bar_boss_frame.webp");
+  --u-hp_fill_boss_png: url("../assets/hp_fill_boss.webp");
+  --u-panel_modal_frame_png: url("../assets/panel_modal_frame.webp");
+  --u-pill_shrine_active_png: url("../assets/pill_shrine_active.webp");
+  --u-pill_shrine_idle_png: url("../assets/pill_shrine_idle.webp");
+  --u-pill_squad_v2_png: url("../assets/pill_squad_v2.webp");
+  --u-plate_shrine_crimson_png: url("../assets/plate_shrine_crimson.webp");
+  --u-plate_shrine_gold_png: url("../assets/plate_shrine_gold.webp");
+  --u-plate_shrine_ivory_png: url("../assets/plate_shrine_ivory.webp");
+  --u-raid_sky_bg_png: url("../assets/raid_sky_bg.webp");
+  --u-shop_relic_vault_bg_png: url("../assets/shop_relic_vault_bg.webp");
+  --u-slot_skill_frame_png: url("../assets/slot_skill_frame.webp");
+  --u-ui_combo_badge_png: url("../assets/ui_combo_badge.webp");
+  --u-ui_cutin_banner_png: url("../assets/ui_cutin_banner.webp");
+  --u-ui_hp_bar_frame_png: url("../assets/ui_hp_bar_frame.webp");
+  --u-ui_nav_dock_frame_png: url("../assets/ui_nav_dock_frame.webp");
+  --u-ui_slider_thumb_png: url("../assets/ui_slider_thumb.webp");
+  --u-ui_slider_track_png: url("../assets/ui_slider_track.webp");
+  --u-ui_toast_banner_png: url("../assets/ui_toast_banner.webp");
+  --u-ui_v3_card_frame_png: url("../assets/ui_v3_card_frame.webp");
+  --u-ui_v3_cp_crest_png: url("../assets/ui_v3_cp_crest.webp");
+  --u-ui_v3_phase_cyan_png: url("../assets/ui_v3_phase_cyan.webp");
+  --u-ui_v3_phase_gold_png: url("../assets/ui_v3_phase_gold.webp");
+  --u-ui_v3_slider_knob_png: url("../assets/ui_v3_slider_knob.webp");
+  --u-ui_v3_slider_track_png: url("../assets/ui_v3_slider_track.webp");
+  --u-ui_v3_tab_active_png: url("../assets/ui_v3_tab_active.webp");
+  --u-ui_v3_tab_idle_png: url("../assets/ui_v3_tab_idle.webp");
+  --u-ui_v3_tactical_plate_png: url("../assets/ui_v3_tactical_plate.webp");
+}
