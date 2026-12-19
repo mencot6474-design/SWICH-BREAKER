@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="styles/ftue.css" />
   <link rel="stylesheet" href="styles/settings-modal.css" />
   <link rel="stylesheet" href="styles/modal-frame-elden.css" />
+  <link rel="stylesheet" href="styles/realm-social.css" />
 </head>
 <body>
 <div id="game-root">
@@ -411,6 +412,15 @@
         <button class="util-pill-btn util-featured" id="btn-cloud" title="Account &amp; Progress Sync">
           <span class="util-ico-box"><img class="pill-ico" src="assets/ui_v3_globe_icon.webp" alt="ACCOUNT" /></span>
           <span id="cloud-label">ACCOUNT</span>
+        </button>
+        <button class="util-pill-btn util-featured" id="btn-leaderboard" title="Global Realm Leaderboard">
+          <span class="util-ico-box"><img class="pill-ico" src="assets/ico_trophy.webp" alt="RANK" /></span>
+          <span id="rank-label">RANK</span>
+        </button>
+        <button class="util-pill-btn util-featured" id="btn-mailbox" title="Server Mailbox &amp; Rewards">
+          <span class="util-ico-box"><img class="pill-ico" src="assets/ico_quest_scroll.webp" alt="MAIL" /></span>
+          <span id="mail-label">MAIL</span>
+          <span class="mail-unread-dot" id="mail-unread-dot"></span>
         </button>
       </div>
 
@@ -824,6 +834,8 @@
   <script src="src/ui/modals/catalogModal.js"></script>
   <script src="src/ui/modals/cloudModal.js"></script>
   <script src="src/ui/modals/profileModal.js"></script>
+  <script src="src/ui/modals/leaderboardModal.js"></script>
+  <script src="src/ui/modals/mailboxModal.js"></script>
   <script src="src/ui/modals/index.js"></script>
   <script src="src/ui/unlockShowcase.js"></script>
   <script src="src/ui/telemetry.js"></script>

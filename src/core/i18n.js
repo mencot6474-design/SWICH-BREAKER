@@ -6,6 +6,9 @@ const I18N_UI = {
   en: {
     nav_shop: 'SHOP', nav_hero: 'HERO', nav_growth: 'GROWTH', nav_gear: 'GEAR', nav_mission: 'MISSION', nav_dungeon: 'DUNGEON',
     btn_save: 'SAVE', btn_audio: 'SETTINGS', btn_assets: 'ASSETS', btn_lang: 'LANG: EN',
+    btn_rank: 'RANK', btn_mail: 'MAIL',
+    tip_rank: 'Global Realm Leaderboard', tip_mail: 'Server Mailbox & Rewards',
+    modal_lb_title: 'LEADERBOARD', modal_mail_title: 'MAILBOX',
     tip_hero: 'Open Hunter Profile', tip_quest: 'Click to claim or open quest menu', tip_boss: 'Challenge Stage Boss',
     tip_menu: 'Open Utility Drawer (AFK, Settings, Lang, Assets)', tip_afk: 'Claim Offline Idle Rewards (AFK Chest)',
     tip_save: 'Save / Load Progress Code', tip_audio: 'Audio & Language Settings',
@@ -28,6 +31,9 @@ const I18N_UI = {
   id: {
     nav_shop: 'SHOP', nav_hero: 'HERO', nav_growth: 'GROWTH', nav_gear: 'GEAR', nav_mission: 'MISSION', nav_dungeon: 'DUNGEON',
     btn_save: 'SIMPAN', btn_audio: 'SETELAN', btn_assets: 'ASET', btn_lang: 'BHS: ID',
+    btn_rank: 'RANK', btn_mail: 'SURAT',
+    tip_rank: 'Peringkat Global Realm', tip_mail: 'Kotak Surat & Hadiah Server',
+    modal_lb_title: 'PERINGKAT', modal_mail_title: 'KOTAK SURAT',
     tip_hero: 'Buka Profil Hunter', tip_quest: 'Klik untuk klaim / buka menu quest', tip_boss: 'Tantang Boss Stage',
     tip_menu: 'Buka Laci Utilitas (AFK, Setelan, Bahasa, Aset)', tip_afk: 'Klaim Hadiah Offline (AFK Chest)',
     tip_save: 'Simpan / Muat Kode Progres', tip_audio: 'Pengaturan Audio & Bahasa',
@@ -163,6 +169,10 @@ function applyLanguageToDom() {
   setTxt('audio-label', 'btn_audio');
   setTxt('lang-label', 'btn_lang');
   setTxt('assets-label', 'btn_assets');
+  setTxt('rank-label', 'btn_rank');
+  setTxt('mail-label', 'btn_mail');
+  setTip('btn-leaderboard', 'tip_rank');
+  setTip('btn-mailbox', 'tip_mail');
   setTip('btn-hero-hud', 'tip_hero');
   setTip('guide-quest-pill', 'tip_quest');
   setTip('btn-boss-trigger', 'tip_boss');
@@ -182,6 +192,8 @@ function setGameLang(nextLang) {
   playSfx('coin');
   if (typeof activeModal !== 'undefined' && activeModal) {
     if (activeModal === 'audio' && typeof modalTitle !== 'undefined' && modalTitle) modalTitle.textContent = t('modal_audio_title');
+    if (activeModal === 'leaderboard' && typeof modalTitle !== 'undefined' && modalTitle) modalTitle.textContent = t('modal_lb_title');
+    if (activeModal === 'mailbox' && typeof modalTitle !== 'undefined' && modalTitle) modalTitle.textContent = t('modal_mail_title');
     const subEl = document.getElementById('modal-subtitle');
     if (subEl && typeof getModalSubtitle === 'function') subEl.textContent = getModalSubtitle(activeModal);
     renderModalContent(activeModal);

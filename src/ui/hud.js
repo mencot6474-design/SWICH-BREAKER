@@ -418,9 +418,12 @@ function syncHud(nowTs) {
     const menuDot = _hudDom['hud-menu-dot'];
     if (afkBtn && afkLbl) {
       const afk = getAfkInfo();
+      const unreadMail = (typeof SupabaseOnline !== 'undefined' && typeof SupabaseOnline.getUnreadMailCount === 'function')
+        ? SupabaseOnline.getUnreadMailCount()
+        : 0;
       _setHudClass('afkRdy', afkBtn, 'afk-ready', afk.ready);
       _setHudText('afkLbl', afkLbl, afk.ready ? `AFK ${Math.floor(afk.elapsedSec / 60)}m!` : 'AFK');
-      _setHudClass('menuDot', menuDot, 'show', afk.ready);
+      _setHudClass('menuDot', menuDot, 'show', afk.ready || unreadMail > 0);
     }
   }
 

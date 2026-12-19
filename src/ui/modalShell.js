@@ -6,7 +6,7 @@ const modalBackdrop = document.getElementById('modal-backdrop');
 const modalShell = modalBackdrop.querySelector('.modal-shell');
 const modalTitle = document.getElementById('modal-title');
 const modalBody = document.getElementById('modal-body');
-const MODAL_TAB_ORDER = ['shop', 'hero', 'growth', 'gear', 'mission', 'dungeon', 'afk', 'catalog', 'audio', 'save', 'cloud', 'profile'];
+const MODAL_TAB_ORDER = ['shop', 'hero', 'growth', 'gear', 'mission', 'dungeon', 'afk', 'catalog', 'audio', 'save', 'cloud', 'profile', 'leaderboard', 'mailbox'];
 let activeModal = null;
 let modalCloseTimer = null;
 
@@ -23,12 +23,14 @@ function getModalSubtitle(tab) {
     shop: 'ALTAR SUMMON & SUPLAI', hero: 'SKUAD & SHRINE HERO', growth: 'ATRIBUT TEMPUR',
     gear: 'GUDANG RELIC & MERGE', mission: 'MISI & PRESTASI', dungeon: 'RAID TITAN & MENARA',
     catalog: 'ARSIP ASET', afk: 'HARTA OFFLINE', audio: 'KONSOL SISTEM',
-    save: 'KODE PROGRES', cloud: 'AKUN & SINKRON', profile: 'PROFIL HUNTER'
+    save: 'KODE PROGRES', cloud: 'AKUN & SINKRON', profile: 'PROFIL HUNTER',
+    leaderboard: 'PERINGKAT REALM', mailbox: 'PESAN & HADIAH SERVER'
   } : {
     shop: 'SUMMON ALTAR & SUPPLY', hero: 'ROSTER & AWAKENING SHRINE', growth: 'COMBAT ATTRIBUTES',
     gear: 'RELIC VAULT & MERGE', mission: 'QUESTS & ACHIEVEMENTS', dungeon: 'TITAN RAIDS & TOWER',
     catalog: 'ASSET ARCHIVE', afk: 'IDLE TREASURY', audio: 'SYSTEM CONSOLE',
-    save: 'PROGRESS CODE', cloud: 'ACCOUNT & SYNC', profile: 'HUNTER PROFILE'
+    save: 'PROGRESS CODE', cloud: 'ACCOUNT & SYNC', profile: 'HUNTER PROFILE',
+    leaderboard: 'GLOBAL RANKINGS', mailbox: 'SANCTUARY INBOX'
   };
   return subs[tab] || '';
 }
@@ -54,7 +56,9 @@ function openModal(tab) {
     audio: (typeof t === 'function') ? t('modal_audio_title') : 'SETTINGS',
     save: 'SAVE',
     cloud: 'ACCOUNT',
-    profile: 'PROFILE'
+    profile: 'PROFILE',
+    leaderboard: (typeof t === 'function') ? t('modal_lb_title') : 'RANKINGS',
+    mailbox: (typeof t === 'function') ? t('modal_mail_title') : 'MAILBOX'
   };
   modalTitle.textContent = titles[tab] || tab.toUpperCase();
   const modalSubEl = document.getElementById('modal-subtitle');

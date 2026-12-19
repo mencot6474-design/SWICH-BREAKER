@@ -24,6 +24,8 @@ const SupabaseOnline = (function createSupabaseOnlineClient() {
   let _combatTimer = null;
   let _tamperTimer = null;
   let _lastCombatFlushTs = 0;
+  let _unreadMailCount = 0;
+  let _lastLbSyncTs = 0;
 
   // Format non-negative finite numbers safely for Postgres `numeric` (handles 1e20+ without overflow/scientific issues)
   function _toSqlNumeric(n) {
@@ -513,7 +515,136 @@ const SupabaseOnline = (function createSupabaseOnlineClient() {
     }
     _startBackgroundTimers();
     if (typeof showToast === 'function') showToast('CONNECTED · PROGRESS SYNCED!');
+    // Non-blocking social hydration (never sets sql_missing if Tahap 4 migration not yet applied)
+    syncLeaderboardProfile({ force: true }).catch(() => {});
+    fetchMailbox().catch(() => {});
     return true;
+  }
+
+  function _isSqlMissingErr(r) {
+    return Boolean(r && (r.status === 404 || r.code === 'PGRST202' || r.code === '42P01' || r.code === '42883'));
+  }
+
+  function _syncMailDotUi() {
+    if (typeof document === 'undefined') return;
+    const dot = document.getElementById('mail-unread-dot');
+    if (dot) dot.classList.toggle('show', _unreadMailCount > 0);
+    const menuDot = document.getElementById('hud-menu-dot');
+    if (menuDot) {
+      const afkReady = typeof getAfkInfo === 'function' && Boolean(getAfkInfo().ready);
+      menuDot.classList.toggle('show', _unreadMailCount > 0 || afkReady);
+    }
+  }
+
+  function getUnreadMailCount() {
+    return _unreadMailCount;
+  }
+
+  async function syncLeaderboardProfile(opts = {}) {
+    if (!isOnlineReady()) return { ok: false, code: 'OFFLINE' };
+    const now = Date.now();
+    if (!opts.force && now - _lastLbSyncTs < 15000) return { ok: true, throttled: true };
+    _lastLbSyncTs = now;
+    const prof = (typeof state !== 'undefined' && state.profile && typeof state.profile === 'object')
+      ? state.profile
+      : { name: 'COMMANDER', avatarHeroId: null };
+    const activeHero = typeof getActiveHero === 'function' ? getActiveHero() : null;
+    const avatarId = prof.avatarHeroId || (activeHero && activeHero.id) || 'zack';
+    const curCp = typeof getStats === 'function' ? (getStats().cp || 0) : 0;
+    const bestWb = (typeof state !== 'undefined' && state.worldBoss) ? (state.worldBoss.bestDmg || 0) : 0;
+    const r = await _rpc('rpc_sync_leaderboard', {
+      p_name: String(prof.name || 'COMMANDER').trim().slice(0, 18) || 'COMMANDER',
+      p_avatar_hero_id: String(avatarId || 'zack').toLowerCase().slice(0, 24),
+      p_cp: _toSqlNumeric(curCp),
+      p_wb_dmg: _toSqlNumeric(bestWb)
+    }, false, true);
+    if (!r.ok) {
+      if (_isSqlMissingErr(r)) return { ok: false, code: 'MIGRATION_REQUIRED' };
+      return { ok: false, code: r.code || 'ERROR', error: r.error || '' };
+    }
+    return r.data || { ok: false };
+  }
+
+  async function fetchLeaderboard(metric = 'stage', limit = 50) {
+    if (!isOnlineReady()) return { ok: false, code: 'OFFLINE' };
+    const safeMetric = ['stage', 'cp', 'xmas', 'wb'].includes(metric) ? metric : 'stage';
+    const r = await _rpc('rpc_get_leaderboard', {
+      p_metric: safeMetric,
+      p_limit: Math.max(1, Math.min(100, Math.floor(Number(limit) || 50)))
+    }, false, true);
+    if (!r.ok) {
+      if (_isSqlMissingErr(r)) return { ok: false, code: 'MIGRATION_REQUIRED' };
+      return { ok: false, code: r.code || 'ERROR', error: r.error || '' };
+    }
+    return r.data || { ok: false, code: 'ERROR' };
+  }
+
+  async function fetchMailbox() {
+    if (!isOnlineReady()) {
+      _unreadMailCount = 0;
+      _syncMailDotUi();
+      return { ok: false, code: 'OFFLINE' };
+    }
+    const r = await _rpc('rpc_get_mailbox', {}, false, true);
+    if (!r.ok) {
+      if (_isSqlMissingErr(r)) return { ok: false, code: 'MIGRATION_REQUIRED' };
+      return { ok: false, code: r.code || 'ERROR', error: r.error || '' };
+    }
+    const d = r.data || { ok: false };
+    if (d.ok) {
+      _unreadMailCount = Math.max(0, Math.floor(Number(d.unclaimed_count) || 0));
+      _syncMailDotUi();
+    }
+    return d;
+  }
+
+  async function claimMail(mailId, onApproved) {
+    if (!isOnlineReady() || !mailId) return false;
+    const lockKey = `mail:${mailId}`;
+    if (_claimInFlight.has(lockKey)) return false;
+    _claimInFlight.add(lockKey);
+    try {
+      const r = await _rpc('rpc_claim_mail', {
+        p_tx_id: _uuid(),
+        p_mail_id: mailId
+      }, false, true);
+      if (!r.ok || !r.data || !r.data.ok) {
+        if (r.data && r.data.gold !== undefined) applyServerWallet(r.data);
+        const code = (r.data && r.data.error) || (_isSqlMissingErr(r) ? 'MIGRATION_REQUIRED' : 'CLAIM_FAILED');
+        if (typeof showToast === 'function') {
+          showToast(code === 'ALREADY_CLAIMED' ? 'Reward already claimed!' : 'Could not claim mail right now.');
+        }
+        return false;
+      }
+      applyServerWallet(r.data);
+      _unreadMailCount = Math.max(0, _unreadMailCount - 1);
+      _syncMailDotUi();
+      if (typeof onApproved === 'function') onApproved(r.data);
+      return true;
+    } finally {
+      _claimInFlight.delete(lockKey);
+    }
+  }
+
+  async function claimAllMail(onApproved) {
+    if (!isOnlineReady()) return false;
+    if (_claimInFlight.has('mail:all')) return false;
+    _claimInFlight.add('mail:all');
+    try {
+      const r = await _rpc('rpc_claim_all_mail', { p_tx_id: _uuid() }, false, true);
+      if (!r.ok || !r.data || !r.data.ok) {
+        if (r.data && r.data.gold !== undefined) applyServerWallet(r.data);
+        if (typeof showToast === 'function') showToast('Could not claim mail right now.');
+        return false;
+      }
+      applyServerWallet(r.data);
+      _unreadMailCount = 0;
+      _syncMailDotUi();
+      if (typeof onApproved === 'function') onApproved(r.data);
+      return true;
+    } finally {
+      _claimInFlight.delete('mail:all');
+    }
   }
 
   async function signInGuest() {
@@ -568,6 +699,8 @@ const SupabaseOnline = (function createSupabaseOnlineClient() {
     }
     _saveSession(null);
     _bootstrapped = false;
+    _unreadMailCount = 0;
+    _syncMailDotUi();
     _setStatus('auth_required', 'Signed out');
   }
 
@@ -635,6 +768,12 @@ const SupabaseOnline = (function createSupabaseOnlineClient() {
     spendVerified,
     claimRewardVerified,
     scheduleCloudSave,
-    syncCloudSaveNow
+    syncCloudSaveNow,
+    syncLeaderboardProfile,
+    fetchLeaderboard,
+    fetchMailbox,
+    claimMail,
+    claimAllMail,
+    getUnreadMailCount
   };
 })();

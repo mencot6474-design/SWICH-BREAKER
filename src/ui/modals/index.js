@@ -13,7 +13,9 @@ const MODAL_RENDERERS = {
   save: renderSaveModal,
   catalog: renderCatalogModal,
   cloud: renderCloudModal,
-  profile: renderProfileModal
+  profile: renderProfileModal,
+  leaderboard: renderLeaderboardModal,
+  mailbox: renderMailboxModal
 };
 
 function renderModalContent(tab) {

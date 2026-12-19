@@ -52,6 +52,10 @@ function initControls() {
   document.getElementById('btn-catalog').addEventListener('click', () => openModal('catalog'));
   const cloudBtnEl = document.getElementById('btn-cloud');
   if (cloudBtnEl) cloudBtnEl.addEventListener('click', () => openModal('cloud'));
+  const lbBtnEl = document.getElementById('btn-leaderboard');
+  if (lbBtnEl) lbBtnEl.addEventListener('click', () => openModal('leaderboard'));
+  const mailBtnEl = document.getElementById('btn-mailbox');
+  if (mailBtnEl) mailBtnEl.addEventListener('click', () => openModal('mailbox'));
   const xmasBtnEl = document.getElementById('btn-event-xmas');
   if (xmasBtnEl) {
     xmasBtnEl.addEventListener('click', () => {

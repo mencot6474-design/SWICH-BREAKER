@@ -562,6 +562,9 @@ function renderProfileModal(stats) {
     inp.value = cleaned;
     playSfx('coin');
     saveGameState();
+    if (typeof SupabaseOnline !== 'undefined' && SupabaseOnline.isOnlineReady()) {
+      SupabaseOnline.syncLeaderboardProfile({ force: true }).catch(() => {});
+    }
     showToast(`Profile name updated: ${cleaned}`);
   };
 
@@ -592,6 +595,9 @@ function renderProfileModal(stats) {
       syncHudProfileAvatar();
       playSfx('coin');
       saveGameState();
+      if (typeof SupabaseOnline !== 'undefined' && SupabaseOnline.isOnlineReady()) {
+        SupabaseOnline.syncLeaderboardProfile({ force: true }).catch(() => {});
+      }
       showToast(hid ? 'Profile avatar updated!' : 'Avatar set to Auto (Active Hero)');
       renderModalContent('profile');
     });
