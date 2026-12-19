@@ -17,6 +17,22 @@ function triggerModalShellAnim(cls) {
   modalShell.classList.add(cls);
 }
 
+function getModalSubtitle(tab) {
+  const isId = (typeof state !== 'undefined' && state.lang === 'id');
+  const subs = isId ? {
+    shop: 'ALTAR SUMMON & SUPLAI', hero: 'SKUAD & SHRINE HERO', growth: 'ATRIBUT TEMPUR',
+    gear: 'GUDANG RELIC & MERGE', mission: 'MISI & PRESTASI', dungeon: 'RAID TITAN & MENARA',
+    catalog: 'ARSIP ASET', afk: 'HARTA OFFLINE', audio: 'KONSOL SISTEM',
+    save: 'KODE PROGRES', cloud: 'AKUN & SINKRON', profile: 'PROFIL HUNTER'
+  } : {
+    shop: 'SUMMON ALTAR & SUPPLY', hero: 'ROSTER & AWAKENING SHRINE', growth: 'COMBAT ATTRIBUTES',
+    gear: 'RELIC VAULT & MERGE', mission: 'QUESTS & ACHIEVEMENTS', dungeon: 'TITAN RAIDS & TOWER',
+    catalog: 'ASSET ARCHIVE', afk: 'IDLE TREASURY', audio: 'SYSTEM CONSOLE',
+    save: 'PROGRESS CODE', cloud: 'ACCOUNT & SYNC', profile: 'HUNTER PROFILE'
+  };
+  return subs[tab] || '';
+}
+
 function openModal(tab) {
   if (modalCloseTimer) {
     clearTimeout(modalCloseTimer);
@@ -35,12 +51,14 @@ function openModal(tab) {
     dungeon: 'DUNGEON',
     catalog: 'ASSETS',
     afk: 'AFK REWARD',
-    audio: 'AUDIO',
+    audio: (typeof t === 'function') ? t('modal_audio_title') : 'SETTINGS',
     save: 'SAVE',
     cloud: 'ACCOUNT',
     profile: 'PROFILE'
   };
   modalTitle.textContent = titles[tab] || tab.toUpperCase();
+  const modalSubEl = document.getElementById('modal-subtitle');
+  if (modalSubEl) modalSubEl.textContent = getModalSubtitle(tab);
   renderModalContent(tab);
   modalBackdrop.classList.add('open');
 

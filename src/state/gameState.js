@@ -125,6 +125,8 @@ const state = {
   yomi: { unlocked: false, duelCleared: false, oniCores: 0 },
   utsuro: { unlocked: false },
   login7d: { claimedDays: 0, lastClaimDate: '' },
+  ftue: { done: false, step: 0, skipped: false },
+  gfx: { lowFx: false, dmgPopups: true, fpsCap: 60 },
   dungeons: {
     gold_vault:     { tickets: 3, clearedTier: 0, selectedTier: 1 },
     boss_tower:     { tickets: 3, clearedTier: 0, selectedTier: 1 },

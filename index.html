@@ -4,9 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SWITCHBREAKER</title>
+  <meta name="description" content="Fast-paced 2.5D hero-switching swarm action RPG. Collect 22 heroes, chain Tag-In Bursts, and conquer Titan Raids." />
+  <meta name="theme-color" content="#141110" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SWITCHBREAKER — 2.5D Hero-Switching Action RPG" />
+  <meta property="og:description" content="Collect 22 heroes, unleash bespoke Tag-In Bursts, forge gear relics, and clear Titan Raids directly in your browser." />
+  <meta property="og:image" content="assets/zack_portrait.webp" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SWITCHBREAKER" />
+  <meta name="twitter:description" content="Fast-paced 2.5D hero-switching swarm action RPG directly in your browser." />
+  <meta name="twitter:image" content="assets/zack_portrait.webp" />
+  <link rel="icon" type="image/webp" href="assets/zack_portrait.webp" />
+  <link rel="apple-touch-icon" href="assets/zack_portrait.webp" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <script src="src/core/errorBoundary.js"></script>
   <link rel="stylesheet" href="styles/assets.css" />
   <link rel="stylesheet" href="styles/base.css" />
@@ -15,6 +28,9 @@
   <link rel="stylesheet" href="styles/gear-cards.css" />
   <link rel="stylesheet" href="styles/animations-responsive.css" />
   <link rel="stylesheet" href="styles/sanctum-screens.css" />
+  <link rel="stylesheet" href="styles/ftue.css" />
+  <link rel="stylesheet" href="styles/settings-modal.css" />
+  <link rel="stylesheet" href="styles/modal-frame-elden.css" />
 </head>
 <body>
 <div id="game-root">
@@ -611,6 +627,7 @@
       <div class="modal-ribbon-wrap">
         <img src="assets/modal_header_ribbon.webp" alt="Header Ribbon" />
         <div class="modal-ribbon-title" id="modal-title">GROWTH</div>
+        <div class="modal-elden-sub" id="modal-subtitle">COMBAT ATTRIBUTES</div>
       </div>
       <button class="modal-close-btn" id="modal-close" aria-label="Close">
         <img src="assets/btn_close_x.webp" alt="Close" />
@@ -812,6 +829,7 @@
   <script src="src/ui/telemetry.js"></script>
   <script src="src/core/i18n.js"></script>
   <script src="src/systems/event7dSystem.js"></script>
+  <script src="src/ui/ftue.js"></script>
   <script src="src/main.js"></script>
 </body>
 </html>

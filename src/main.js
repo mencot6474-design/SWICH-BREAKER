@@ -5,8 +5,14 @@ let lastT = performance.now();
 
 function loop(now) {
   requestAnimationFrame(loop);
-  const rawDt = Math.max(0.001, Math.min(0.05, ((now || performance.now()) - lastT) / 1000));
-  lastT = now || performance.now();
+  const tNow = now || performance.now();
+  const fpsCap = (state.gfx && typeof state.gfx.fpsCap === 'number') ? state.gfx.fpsCap : 60;
+  if (fpsCap > 0) {
+    const minFrameMs = 1000 / fpsCap;
+    if ((tNow - lastT) < (minFrameMs - 1.5)) return;
+  }
+  const rawDt = Math.max(0.001, Math.min(0.05, (tNow - lastT) / 1000));
+  lastT = tNow;
   const dt = rawDt;
   try {
     if (unlockPopupActive || (typeof battleTransitionActive !== 'undefined' && battleTransitionActive)) {
@@ -41,6 +47,7 @@ function loop(now) {
   switchHeroTo(activeHeroIdx, false);
   zack.hp = getStats().maxHp;
   updateNavBadges();
+  if (typeof initFtue === 'function') initFtue();
   if (getAfkInfo().ready) {
     setTimeout(() => openModal('afk'), 350);
   }

@@ -74,7 +74,7 @@ const SKILL_TEMPLATES = {
     zack.x = Math.max(b.minX, Math.min(b.maxX, tx - zack.dir * 38));
     zack.y = Math.max(b.minY, Math.min(b.maxY, ty));
     spawnVfx(sk.vfx || 'solarPillar', tx, ty + 10, sk.vfxScale || 1.50, sk.vfxDur || 0.56, _tplVfxOpts(sk, { anchor: 'bottom', popIn: true, additive: true }));
-    if (typeof spawnRelicRing === 'function') spawnRelicRing(tx, ty, col, sk.radius || 220, 0.42, 4);
+    if (typeof spawnRelicSparks === 'function') spawnRelicSparks(tx, ty, col, 14, { rise: true });
     const radius = sk.radius || 270;
     const mult = sk.mult || 4.8;
     enemies.slice().forEach(e => {
@@ -105,7 +105,7 @@ const SKILL_TEMPLATES = {
       if (sk.secondVfx) {
         spawnVfx(sk.secondVfx, tx, ty + 4, sk.secondScale || 1.75, 0.52, _tplVfxOpts(sk, { grounded: true, squishY: 0.5, additive: true }));
       }
-      if (typeof spawnRelicRing === 'function') spawnRelicRing(tx, ty, col, radius, 0.46, 4);
+      if (typeof spawnRelicSparks === 'function') spawnRelicSparks(tx, ty, col, 16, { speedMin: 110, speedMax: 280 });
       enemies.slice().forEach(e => {
         if (Math.hypot(e.x - tx, e.y - ty) < radius) {
           const ang = Math.atan2(e.y - ty, e.x - tx);
@@ -221,9 +221,7 @@ const SKILL_TEMPLATES = {
     screenShake = Math.max(screenShake, sk.shake || 24);
     if (typeof playResonanceSfx === 'function') playResonanceSfx(3, Boolean(sk.isGod));
     else playSfx('burst');
-    if (typeof spawnRelicBeam === 'function') spawnRelicBeam('pillar', tx, ty + 6, tx, 0, col, 0.56, sk.beamWidth || 28);
     spawnVfx(sk.vfx || 'genesisBeam', tx, ty + 14, sk.vfxScale || 1.90, sk.vfxDur || 0.66, _tplVfxOpts(sk, { anchor: 'bottom', additive: true }));
-    if (typeof spawnRelicRing === 'function') spawnRelicRing(tx, ty, col, sk.radius || 320, 0.54, 6);
     if (typeof spawnRelicSparks === 'function') spawnRelicSparks(tx, ty, col, 32, { speedMin: 160, speedMax: 400 });
     enemies.slice().forEach(e => {
       dealDamage(e, stats.atk * mult, (sk.knock || 220) * zack.dir, -55, true);
@@ -259,7 +257,7 @@ const SKILL_TEMPLATES = {
     spawnVfx(sk.vfx || 'overdrive', zack.x, zack.y + 6, sk.vfxScale || 1.95, 0.70, _tplVfxOpts(sk, { grounded: true, squishY: 0.68, followZack: true }));
     for (let w = 0; w < waves; w++) {
       scheduleAction(w * (sk.waveGap || 0.22), () => {
-        if (typeof spawnRelicRing === 'function') spawnRelicRing(zack.x, zack.y, col, radius * 0.85, 0.42, 4);
+        if (typeof spawnRelicSparks === 'function') spawnRelicSparks(zack.x, zack.y, col, 16, { speedMin: 120, speedMax: 290 });
         enemies.slice().forEach(e => {
           if (Math.hypot(e.x - zack.x, (e.y - zack.y) * 1.25) < radius) {
             const ang = Math.atan2(e.y - zack.y, e.x - zack.x);
@@ -282,9 +280,7 @@ const SKILL_TEMPLATES = {
     const list = picks.length ? picks : [{ x: tx, y: ty }];
     list.forEach((e, i) => {
       scheduleAction(i * (sk.stagger || 0.06), () => {
-        if (typeof spawnRelicBeam === 'function') {
-          spawnRelicBeam('homing', zack.x, zack.y - 34, e.x, e.y - 20, col, 0.32, sk.beamWidth || 7);
-        }
+        if (typeof spawnRelicSparks === 'function') spawnRelicSparks(e.x, e.y - 18, col, 12, { speedMin: 90, speedMax: 240 });
         if (sk.vfx) {
           spawnVfx(sk.vfx, e.x, e.y, sk.vfxScale || 1.15, 0.44, _tplVfxOpts(sk, { grounded: true, squishY: 0.55, additive: true }));
         }
@@ -356,7 +352,7 @@ function executeEntryTemplate(hero, stats, spec) {
   if (typeof playResonanceSfx === 'function') playResonanceSfx(s.resTier || 2, Boolean(s.isGod));
   else playSfx('burst');
   spawnVfx(s.vfx || 'overdrive', tx, ty + 6, s.vfxScale || 1.95, 0.72, _tplVfxOpts(s, { grounded: true, squishY: 0.52, additive: true }));
-  if (typeof spawnRelicRing === 'function') spawnRelicRing(tx, ty, col, s.radius || 300, 0.50, 5);
+  if (typeof spawnRelicSparks === 'function') spawnRelicSparks(tx, ty, col, 20, { speedMin: 130, speedMax: 320 });
   spawnPopup(zack.x, zack.y - 96, hero.entryTitle || 'TAG-IN BURST!', col, 21);
   if (s.pullForce) {
     enemies.slice().forEach(e => {

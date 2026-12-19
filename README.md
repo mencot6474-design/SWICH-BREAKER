@@ -7,7 +7,7 @@ Modularized project structure refactored from the single-file prototype (`switch
 ```text
 SWITCHBREAKER/
 ├── index.html                  # Clean semantic HTML shell (zero embedded Base64)
-├── assets/                     # 514 extracted binary image assets (.png / .webp)
+├── assets/                     # 590 extracted binary image assets (.png / .webp)
 ├── styles/
 │   ├── assets.css              # CSS --u-* asset custom properties
 │   ├── base.css                # Design tokens, resets, HUD, loading, 7-day event
@@ -17,18 +17,22 @@ SWITCHBREAKER/
 │   ├── animations-responsive.css # Keyframes & responsive media queries
 │   └── sanctum-screens.css     # Promotion Trial, Core Traits Sanctum, Relic Vault, 9-slice fixes
 ├── src/
-│   ├── core/                   # Error boundary, asset manifest/loader, Web Audio, i18n
-│   ├── data/                   # Progression curves, gear/world tiers, 18-hero roster & banner
+│   ├── core/                   # Error boundary, debug flag, asset manifest/loader, Web Audio, i18n, Supabase online RPC
+│   ├── data/                   # Progression curves, gear/world tiers, 22-hero roster & banner
 │   ├── state/                  # Central game state, localStorage save/load & QA checkpoints
 │   ├── systems/                # Promotion, Core Traits, Dungeons, Quests/AFK, Squad, Relics, Event 7D
 │   ├── engine/                 # Arena canvas, VFX, combat, input, boss telegraphs, update & render loops
-│   │   └── skills/             # Skill registry (index.js), templates.js + 18 per-hero skill kits
+│   │   └── skills/             # Skill registry (index.js), templates.js (11 templates) + 22 per-hero skill kits
 │   ├── ui/                     # HUD sync, controls, modal shell, summon reveal, unlock showcase, telemetry
-│   │   └── modals/             # 10 dedicated per-tab modal renderers + index router
+│   │   └── modals/             # 12 dedicated per-tab modal renderers (incl. Cloud & Profile) + index router
 │   └── main.js                 # Main RAF loop & deterministic startup bootstrap
-└── scripts/
-    ├── dev-server.mjs          # Zero-dependency local HTTP server (http://localhost:8080)
-    └── verify.mjs              # Static integrity, asset, CSS, and JS scope verification
+├── supabase/
+│   └── migrations/             # Online economy RLS & RPC SQL migrations
+├── scripts/
+│   ├── dev-server.mjs          # Zero-dependency local HTTP server (http://localhost:8080)
+│   └── verify.mjs              # Static integrity, asset, CSS, and JS scope verification
+├── AGENTS.md                   # Hero asset, VFX choreography & verification rules
+└── MAP.md                      # Project architecture map
 ```
 
 ## Running Locally

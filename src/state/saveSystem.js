@@ -49,6 +49,9 @@ function buildSavePayload() {
     xmasBannerTotalPulls: Math.max(0, Math.floor(state.xmasBannerTotalPulls || 0)),
     xmasBannerFeatured: state.xmasBannerFeatured || 'belle',
     login7d: state.login7d,
+    ftue: state.ftue && typeof state.ftue === 'object'
+      ? { done: !!state.ftue.done, step: Math.max(0, Math.floor(state.ftue.step || 0)), skipped: !!state.ftue.skipped }
+      : { done: false, step: 0, skipped: false },
     dungeons: state.dungeons,
     xmasTower: state.xmasTower,
     worldBoss: state.worldBoss,
@@ -69,6 +72,13 @@ function buildSavePayload() {
     dailyMissions: state.dailyMissions.map(m => ({ progress: m.progress, claimed: m.claimed })),
     achTiers: state.achTiers,
     audio: { bgmEnabled, sfxEnabled, bgmVol, sfxVol },
+    gfx: state.gfx && typeof state.gfx === 'object'
+      ? {
+          lowFx: !!state.gfx.lowFx,
+          dmgPopups: state.gfx.dmgPopups !== false,
+          fpsCap: [0, 30, 60].includes(Number(state.gfx.fpsCap)) ? Number(state.gfx.fpsCap) : 60
+        }
+      : { lowFx: false, dmgPopups: true, fpsCap: 60 },
     missions: state.missions.map(m => ({ progress: m.progress || 0, claimed: m.claimed })),
     partySlots: state.partySlots,
     activeHeroIdx
@@ -256,6 +266,13 @@ function applySavePayload(d, liveRefresh = false) {
     if (typeof d.autoBurst === 'boolean') state.autoBurst = d.autoBurst;
     if (typeof d.farmLoop === 'boolean') state.farmLoop = d.farmLoop;
     if (d.lang === 'en' || d.lang === 'id') state.lang = d.lang;
+    if (d.ftue && typeof d.ftue === 'object') {
+      state.ftue = {
+        done: !!d.ftue.done,
+        step: Math.max(0, Math.floor(Number(d.ftue.step) || 0)),
+        skipped: !!d.ftue.skipped
+      };
+    }
     if (d.profile && typeof d.profile === 'object') {
       const pName = String(d.profile.name || 'COMMANDER').replace(/[<>&"]/g, '').trim().slice(0, 18) || 'COMMANDER';
       const pAv = (typeof d.profile.avatarHeroId === 'string' && d.profile.avatarHeroId) ? d.profile.avatarHeroId : null;
@@ -268,6 +285,14 @@ function applySavePayload(d, liveRefresh = false) {
       if (typeof d.audio.sfxEnabled === 'boolean') sfxEnabled = d.audio.sfxEnabled;
       if (typeof d.audio.bgmVol === 'number') bgmVol = Math.max(0, Math.min(1, d.audio.bgmVol));
       if (typeof d.audio.sfxVol === 'number') sfxVol = Math.max(0, Math.min(1, d.audio.sfxVol));
+    }
+    if (d.gfx && typeof d.gfx === 'object') {
+      const cap = Number(d.gfx.fpsCap);
+      state.gfx = {
+        lowFx: !!d.gfx.lowFx,
+        dmgPopups: d.gfx.dmgPopups !== false,
+        fpsCap: [0, 30, 60].includes(cap) ? cap : 60
+      };
     }
     if (typeof d.lastAfkClaimTs === 'number') state.lastAfkClaimTs = d.lastAfkClaimTs;
     state.lifetime = { kills: 0, bosses: 0, summons: 0, switches: 0, dungeons: 0, upgrades: 0 };
@@ -391,6 +416,13 @@ function restoreCh2TamamoCheckpoint() {
     lifetime: state.lifetime,
     achTiers: state.achTiers,
     audio: { bgmEnabled, sfxEnabled, bgmVol, sfxVol },
+    gfx: state.gfx && typeof state.gfx === 'object'
+      ? {
+          lowFx: !!state.gfx.lowFx,
+          dmgPopups: state.gfx.dmgPopups !== false,
+          fpsCap: [0, 30, 60].includes(Number(state.gfx.fpsCap)) ? Number(state.gfx.fpsCap) : 60
+        }
+      : { lowFx: false, dmgPopups: true, fpsCap: 60 },
     partySlots: [3, 2, 1],
     activeHeroIdx: 3
   };
@@ -446,6 +478,13 @@ function restoreCh3YomiCheckpoint() {
     lifetime: state.lifetime,
     achTiers: state.achTiers,
     audio: { bgmEnabled, sfxEnabled, bgmVol, sfxVol },
+    gfx: state.gfx && typeof state.gfx === 'object'
+      ? {
+          lowFx: !!state.gfx.lowFx,
+          dmgPopups: state.gfx.dmgPopups !== false,
+          fpsCap: [0, 30, 60].includes(Number(state.gfx.fpsCap)) ? Number(state.gfx.fpsCap) : 60
+        }
+      : { lowFx: false, dmgPopups: true, fpsCap: 60 },
     partySlots: [4, 3, 2],
     activeHeroIdx: 4
   };
@@ -500,6 +539,13 @@ function restoreCh16EndgameCheckpoint() {
     lifetime: state.lifetime,
     achTiers: state.achTiers,
     audio: { bgmEnabled, sfxEnabled, bgmVol, sfxVol },
+    gfx: state.gfx && typeof state.gfx === 'object'
+      ? {
+          lowFx: !!state.gfx.lowFx,
+          dmgPopups: state.gfx.dmgPopups !== false,
+          fpsCap: [0, 30, 60].includes(Number(state.gfx.fpsCap)) ? Number(state.gfx.fpsCap) : 60
+        }
+      : { lowFx: false, dmgPopups: true, fpsCap: 60 },
     partySlots: [4, 3, 2],
     activeHeroIdx: 4
   };
@@ -554,6 +600,13 @@ function restoreCh21GodhoodCheckpoint() {
     lifetime: state.lifetime,
     achTiers: state.achTiers,
     audio: { bgmEnabled, sfxEnabled, bgmVol, sfxVol },
+    gfx: state.gfx && typeof state.gfx === 'object'
+      ? {
+          lowFx: !!state.gfx.lowFx,
+          dmgPopups: state.gfx.dmgPopups !== false,
+          fpsCap: [0, 30, 60].includes(Number(state.gfx.fpsCap)) ? Number(state.gfx.fpsCap) : 60
+        }
+      : { lowFx: false, dmgPopups: true, fpsCap: 60 },
     partySlots: [5, 4, 3],
     activeHeroIdx: 5
   };

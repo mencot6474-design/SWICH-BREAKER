@@ -16,6 +16,9 @@ const I18N_UI = {
     lang_sub: 'INSTANT SWITCH (EN / ID)',
     bgm_vol: 'BGM VOLUME', sfx_vol: 'SFX VOLUME',
     track_header: 'SELECT BGM TRACK PREVIEW', track_sub: 'SYNTH CHIPTUNE ENGINE',
+    gfx_header: 'GRAPHICS & PERFORMANCE', gfx_sub: 'BATTERY & FPS SAVER',
+    gfx_low_fx: 'LOW FX', gfx_dmg_popups: 'DMG NUMBERS', gfx_fps_cap: 'FPS CAP',
+    gfx_on: 'ON', gfx_off: 'OFF', gfx_max: 'MAX',
     gq_complete: 'COMPLETE! CLICK TO CLAIM',
     locked: 'LOCKED', reach: 'REACH', enter: 'ENTER', sweep: 'SWEEP',
     active: 'ACTIVE', clear: 'CLEAR', next: 'NEXT', done: 'DONE', claim: 'CLAIM', claim_all: 'CLAIM ALL',
@@ -35,6 +38,9 @@ const I18N_UI = {
     lang_sub: 'GANTI INSTAN (EN / ID)',
     bgm_vol: 'VOLUME BGM', sfx_vol: 'VOLUME SFX',
     track_header: 'PILIH PREVIEW MUSIK BGM', track_sub: 'MESIN SYNTH CHIPTUNE',
+    gfx_header: 'GRAFIS & PERFORMA', gfx_sub: 'HEMAT BATERAI & FPS',
+    gfx_low_fx: 'EFEK RINGAN', gfx_dmg_popups: 'ANGKA DMG', gfx_fps_cap: 'BATAS FPS',
+    gfx_on: 'ON', gfx_off: 'OFF', gfx_max: 'MAX',
     gq_complete: 'SELESAI! KLIK KLAIM',
     locked: 'TERKUNCI', reach: 'CAPAI', enter: 'MASUK', sweep: 'SWEEP',
     active: 'AKTIF', clear: 'CLEAR', next: 'LANJUT', done: 'SELESAI', claim: 'KLAIM', claim_all: 'KLAIM SEMUA',
@@ -176,6 +182,8 @@ function setGameLang(nextLang) {
   playSfx('coin');
   if (typeof activeModal !== 'undefined' && activeModal) {
     if (activeModal === 'audio' && typeof modalTitle !== 'undefined' && modalTitle) modalTitle.textContent = t('modal_audio_title');
+    const subEl = document.getElementById('modal-subtitle');
+    if (subEl && typeof getModalSubtitle === 'function') subEl.textContent = getModalSubtitle(activeModal);
     renderModalContent(activeModal);
   }
   showToast(t('lang_switched'));

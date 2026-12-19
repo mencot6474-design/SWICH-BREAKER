@@ -50,13 +50,16 @@ function spawnRelicRing(x, y, color, maxR = 170, dur = 0.42, lineW = 4) {
 }
 
 function spawnRelicSparks(x, y, color, count = 18, opts = {}) {
+  const lowFx = Boolean(state.gfx && state.gfx.lowFx);
+  const finalCount = lowFx ? Math.max(4, Math.ceil(count * 0.35)) : count;
+  const maxSparks = lowFx ? 48 : 140;
   const speedMin = opts.speedMin || 110;
   const speedMax = opts.speedMax || 320;
   const rise = !!opts.rise;
   const implode = !!opts.implode;
-  for (let i = 0; i < count; i++) {
-    if (relicSparks.length >= 140) relicSparks.shift();
-    const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+  for (let i = 0; i < finalCount; i++) {
+    if (relicSparks.length >= maxSparks) relicSparks.shift();
+    const ang = (Math.PI * 2 * i) / finalCount + (Math.random() - 0.5) * 0.45;
     const spd = speedMin + Math.random() * (speedMax - speedMin);
     const sx = implode ? x + Math.cos(ang) * 95 : x + (Math.random() - 0.5) * 26;
     const sy = implode ? y - 24 + Math.sin(ang) * 44 : y - 22 + (Math.random() - 0.5) * 22;
@@ -692,7 +695,7 @@ function spawnVfx(kind, x, y, scale = 1, duration = 0.56, opts = {}) {
   vObj.fallFromX = opts.fallFromX || 0;
   vObj.fallFromY = opts.fallFromY || 0;
   vObj.fallDur = opts.fallDur ? (opts.fallDur / vfxSpeedMult) : 0;
-  vObj.trailCount = opts.trailCount || 0;
+  vObj.trailCount = (state.gfx && state.gfx.lowFx) ? 0 : (opts.trailCount || 0);
   vObj.popIn = Boolean(opts.popIn);
   vObj.additive = Boolean(opts.additive);
   vObj.filter = opts.filter || '';
@@ -739,6 +742,9 @@ function spawnDust(x, y, vx = 0, scale = 1.0) {
 }
 
 function spawnPopup(x, y, text, color = '#fff', size = 14) {
+  if (state.gfx && state.gfx.dmgPopups === false && /^[+\-]?[0-9.,]+[KMBTQA]*!?$/i.test(String(text || '').trim())) {
+    return;
+  }
   let pObj;
   if (popups.length >= 48) {
     pObj = popups.shift();

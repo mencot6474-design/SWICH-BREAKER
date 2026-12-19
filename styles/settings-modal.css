@@ -1,0 +1,397 @@
+/* ===================== SETTINGS CONSOLE — ELDEN RING INTERIOR (.stx-*) ===================== */
+.stx-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 6px 8px 8px;
+  color: #efeae0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Minimal Top Status Line (no boxy bar) */
+.stx-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+}
+.stx-top-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.stx-top-title {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #ead6ab;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stx-top-sub {
+  font-size: 11px;
+  color: #8f939c;
+  letter-spacing: 0.04em;
+}
+.stx-now-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid rgba(201, 169, 110, 0.34);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #ead6ab;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.stx-now-chip.is-muted {
+  border-color: rgba(180, 92, 102, 0.42);
+  color: #d99ba2;
+}
+.stx-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.stx-eq i {
+  display: block;
+  width: 2px;
+  background: #c9a96e;
+  animation: stxEqBounce 0.9s ease-in-out infinite alternate;
+}
+.stx-eq i:nth-child(1) { height: 4px; animation-delay: 0s; }
+.stx-eq i:nth-child(2) { height: 9px; animation-delay: 0.22s; }
+.stx-eq i:nth-child(3) { height: 6px; animation-delay: 0.44s; }
+.stx-now-chip.is-muted .stx-eq i {
+  height: 2px;
+  background: #b45c66;
+  animation: none;
+}
+@keyframes stxEqBounce {
+  from { height: 3px; opacity: 0.45; }
+  to   { height: 10px; opacity: 1; }
+}
+
+/* Open 2-Column Editorial Layout (zero boxed cards) */
+.stx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 32px 46px;
+  align-items: start;
+}
+.stx-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.stx-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.stx-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.28);
+}
+.stx-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stx-ico-box {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.86;
+  flex-shrink: 0;
+}
+.stx-ico-box img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  display: block;
+  filter: sepia(0.35) saturate(0.85) brightness(1.05);
+}
+.stx-card-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c9a96e;
+}
+.stx-card-tag {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #7d818b;
+  text-transform: uppercase;
+}
+
+/* Hairline Volume Rows + Diamond-Knob Slider */
+.stx-vol-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.stx-vol-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.stx-lbl {
+  font-size: 13px;
+  font-weight: 500;
+  color: #efeae0;
+  letter-spacing: 0.01em;
+}
+.stx-vol-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stx-pct {
+  min-width: 36px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ead6ab;
+  font-variant-numeric: tabular-nums;
+}
+.stx-pct.is-muted { color: #6c707a; }
+
+.stx-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  outline: none;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(
+    90deg,
+    #c9a96e 0%,
+    #ead6ab var(--pct, 50%),
+    rgba(255, 255, 255, 0.16) var(--pct, 50%),
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  transition: opacity 0.16s ease;
+}
+.stx-slider.is-muted { opacity: 0.35; }
+.stx-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: #ead6ab;
+  border: 1px solid #0d0d10;
+  box-shadow: 0 0 0 1px rgba(201, 169, 110, 0.65);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.stx-slider::-webkit-slider-thumb:hover { transform: rotate(45deg) scale(1.18); background: #fff6de; }
+.stx-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: #ead6ab;
+  border: 1px solid #0d0d10;
+  cursor: pointer;
+}
+
+/* Minimal Hairline Pill Switch */
+.stx-switch {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  padding: 0;
+  flex-shrink: 0;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.stx-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #8f939c;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.stx-switch.is-on {
+  border-color: #c9a96e;
+  background: rgba(201, 169, 110, 0.22);
+}
+.stx-switch.is-on .stx-switch-thumb {
+  transform: translateX(18px);
+  background: #ead6ab;
+}
+
+.stx-divider {
+  height: 0;
+  margin: 4px 0 0;
+}
+.stx-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f939c;
+  padding-top: 6px;
+}
+.stx-subhead b {
+  color: #ead6ab;
+  font-weight: 500;
+}
+
+/* Clean Hairline Segmented Controls */
+.stx-seg-grid {
+  display: grid;
+  gap: 0;
+  border: 1px solid rgba(201, 169, 110, 0.24);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.stx-seg-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stx-seg-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.stx-seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 40px;
+  padding: 6px 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #9da1ab;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(201, 169, 110, 0.16);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.16);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.stx-seg-grid.cols-3 .stx-seg-btn:nth-child(3n),
+.stx-seg-grid.cols-2 .stx-seg-btn:nth-child(2n) { border-right: 0; }
+.stx-seg-grid .stx-seg-btn:last-child,
+.stx-seg-grid.cols-3 .stx-seg-btn:nth-last-child(-n+3),
+.stx-seg-grid.cols-2 .stx-seg-btn:nth-last-child(-n+2) { border-bottom: 0; }
+.stx-seg-btn:hover {
+  background: rgba(201, 169, 110, 0.09);
+  color: #efeae0;
+}
+.stx-seg-btn.is-active {
+  color: #111216;
+  background: #c9a96e;
+  font-weight: 600;
+}
+.stx-seg-btn small {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+.stx-seg-btn.is-active small { color: #1b1710; opacity: 0.85; }
+
+/* Borderless Toggle Rows (Graphics) */
+.stx-opt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.stx-opt-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.stx-opt-info small {
+  font-size: 11px;
+  color: #8f939c;
+  line-height: 1.35;
+}
+
+/* Minimal Footer Rule */
+.stx-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 0;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.stx-foot-note {
+  font-size: 11px;
+  color: #7d818b;
+}
+.stx-replay-btn {
+  appearance: none;
+  padding: 6px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ead6ab;
+  background: transparent;
+  border: 1px solid rgba(201, 169, 110, 0.42);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  white-space: nowrap;
+}
+.stx-replay-btn:hover {
+  background: rgba(201, 169, 110, 0.14);
+  border-color: #ead6ab;
+  color: #fff6de;
+}
+
+@media (max-width: 720px) {
+  .stx-grid { grid-template-columns: 1fr; gap: 22px; }
+  .stx-topbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .stx-footer { flex-direction: column; align-items: stretch; text-align: center; }
+}

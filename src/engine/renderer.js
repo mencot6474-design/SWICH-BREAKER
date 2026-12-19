@@ -89,23 +89,27 @@ function _drawLayer3SkyAtmosphere(now, bandH, opts, alpha = 1.0) {
     ctx.fill();
   }
 
-  // 3. Soft Bokeh Bloom Motes (10 out-of-focus depth particles)
-  for (let i = 0; i < 10; i++) {
-    const seed = i * 131.7 + 19.3;
-    const spdY = (falling ? 0.014 : 0.018) * (0.65 + (i % 4) * 0.22);
-    const travel = (seed * 21 + now * spdY) % hBand;
-    const py = falling ? travel : (hBand - travel);
-    const curl = Math.sin(now * 0.0009 + i * 1.7) * 26;
-    const px = ((seed * 37 + now * 0.009 * (i % 2 === 0 ? 1 : -0.7) + curl) % cw + cw) % cw;
-    const sz = 16 + (i % 4) * 7;
-    const edgeFade = Math.sin(Math.max(0, Math.min(1, py / hBand)) * Math.PI);
-    const twinkle = 0.55 + 0.45 * Math.sin(now * 0.0026 + i * 2.1);
-    ctx.globalAlpha = Math.min(0.44, 0.28 * intensity * edgeFade * twinkle * alpha);
-    ctx.drawImage(i % 2 === 0 ? bloomMain : bloomSec, px - sz * 0.5, py - sz * 0.5, sz, sz);
+  const _lowFx = Boolean(state.gfx && state.gfx.lowFx);
+
+  // 3. Soft Bokeh Bloom Motes (skipped in Low FX)
+  if (!_lowFx) {
+    for (let i = 0; i < 10; i++) {
+      const seed = i * 131.7 + 19.3;
+      const spdY = (falling ? 0.014 : 0.018) * (0.65 + (i % 4) * 0.22);
+      const travel = (seed * 21 + now * spdY) % hBand;
+      const py = falling ? travel : (hBand - travel);
+      const curl = Math.sin(now * 0.0009 + i * 1.7) * 26;
+      const px = ((seed * 37 + now * 0.009 * (i % 2 === 0 ? 1 : -0.7) + curl) % cw + cw) % cw;
+      const sz = 16 + (i % 4) * 7;
+      const edgeFade = Math.sin(Math.max(0, Math.min(1, py / hBand)) * Math.PI);
+      const twinkle = 0.55 + 0.45 * Math.sin(now * 0.0026 + i * 2.1);
+      ctx.globalAlpha = Math.min(0.44, 0.28 * intensity * edgeFade * twinkle * alpha);
+      ctx.drawImage(i % 2 === 0 ? bloomMain : bloomSec, px - sz * 0.5, py - sz * 0.5, sz, sz);
+    }
   }
 
-  // 4. Shader-Style Dual-Pass Glowing Sparks / Embers / Snowflakes (28 crisp particles)
-  const count = falling ? 32 : 24;
+  // 4. Shader-Style Dual-Pass Glowing Sparks / Embers / Snowflakes (reduced in Low FX)
+  const count = _lowFx ? 10 : (falling ? 32 : 24);
   for (let i = 0; i < count; i++) {
     const seed = i * 89.3 + 7.1;
     const speedY = (falling ? 0.024 : 0.030) * (0.60 + (i % 5) * 0.20);
@@ -118,9 +122,11 @@ function _drawLayer3SkyAtmosphere(now, bandH, opts, alpha = 1.0) {
     const pulseP = 0.5 + 0.5 * Math.sin(now * 0.0045 + i * 1.9);
     const haloSz = (i % 4 === 0 ? 15 : 10);
 
-    // Outer bloom halo
-    ctx.globalAlpha = Math.max(0.06, 0.42 * intensity * fade * pulseP * alpha);
-    ctx.drawImage(i % 3 === 0 ? bloomSec : bloomMain, px - haloSz * 0.5, py - haloSz * 0.5, haloSz, haloSz);
+    // Outer bloom halo (skipped in Low FX)
+    if (!_lowFx) {
+      ctx.globalAlpha = Math.max(0.06, 0.42 * intensity * fade * pulseP * alpha);
+      ctx.drawImage(i % 3 === 0 ? bloomSec : bloomMain, px - haloSz * 0.5, py - haloSz * 0.5, haloSz, haloSz);
+    }
 
     // Crisp bright shader core (stretched spark or snowflake diamond)
     ctx.globalAlpha = Math.max(0.14, 0.85 * fade * (0.6 + 0.4 * pulseP) * alpha);
@@ -135,18 +141,20 @@ function _drawLayer3SkyAtmosphere(now, bandH, opts, alpha = 1.0) {
     }
   }
 
-  // 5. High-Altitude 4-Point Shimmer Glints (12 starlight/arcane flickers)
-  for (let i = 0; i < 12; i++) {
-    const seed = i * 173.1 + 41;
-    const tw = Math.sin(now * (0.0028 + (i % 3) * 0.0009) + seed);
-    if (tw <= 0.15) continue;
-    const gx = ((seed * 47) % (cw * 0.92)) + cw * 0.04;
-    const gy = ((seed * 23) % (hBand * 0.62)) + hBand * 0.06;
-    const arm = (3 + (i % 3) * 2) * tw;
-    ctx.globalAlpha = 0.55 * tw * intensity * alpha;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(Math.round(gx - arm), Math.round(gy - 0.7), Math.round(arm * 2), 1.4);
-    ctx.fillRect(Math.round(gx - 0.7), Math.round(gy - arm), 1.4, Math.round(arm * 2));
+  // 5. High-Altitude 4-Point Shimmer Glints (skipped in Low FX)
+  if (!_lowFx) {
+    for (let i = 0; i < 12; i++) {
+      const seed = i * 173.1 + 41;
+      const tw = Math.sin(now * (0.0028 + (i % 3) * 0.0009) + seed);
+      if (tw <= 0.15) continue;
+      const gx = ((seed * 47) % (cw * 0.92)) + cw * 0.04;
+      const gy = ((seed * 23) % (hBand * 0.62)) + hBand * 0.06;
+      const arm = (3 + (i % 3) * 2) * tw;
+      ctx.globalAlpha = 0.55 * tw * intensity * alpha;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(Math.round(gx - arm), Math.round(gy - 0.7), Math.round(arm * 2), 1.4);
+      ctx.fillRect(Math.round(gx - 0.7), Math.round(gy - arm), 1.4, Math.round(arm * 2));
+    }
   }
 
   ctx.restore();
@@ -1139,9 +1147,9 @@ function render() {
     ctx.restore();
   }
 
-  // 16-bit Footstep Pixel Dust Puffs right on ground contact layer
+  // 16-bit Footstep Pixel Dust Puffs right on ground contact layer (skipped in Low FX)
   const dustImg = IMGS.pixelDust4f;
-  if (dustImg && dustImg.complete && dustImg.naturalWidth) {
+  if (!(state.gfx && state.gfx.lowFx) && dustImg && dustImg.complete && dustImg.naturalWidth) {
     const dfw = dustImg.naturalWidth / 4;
     const dfh = dustImg.naturalHeight;
     dustList.forEach(d => {

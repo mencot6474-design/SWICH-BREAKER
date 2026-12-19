@@ -1,0 +1,443 @@
+/* ===================== ARCANE SANCTUARY FTUE v3 (LIVE SPRITES + GAUNTLET POINTER + PACED VN BEATS) ===================== */
+#ftue-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 960;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  font-family: var(--font-pixel);
+}
+#ftue-layer.is-visible {
+  opacity: 1;
+}
+#ftue-layer.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Soft Feathered Radial Ambient Spotlight (zero boxy edges) */
+.ftue-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.34s ease;
+  background: radial-gradient(
+    circle at var(--ftue-spot-x, 50%) var(--ftue-spot-y, 50%),
+    rgba(255, 232, 160, 0.12) 0px,
+    rgba(0, 0, 0, 0) var(--ftue-spot-r, 60px),
+    rgba(6, 5, 14, 0.54) calc(var(--ftue-spot-r, 60px) + 96px),
+    rgba(4, 3, 10, 0.68) 100%
+  );
+}
+#ftue-layer.is-passive .ftue-vignette,
+#ftue-layer.no-target .ftue-vignette {
+  opacity: 0;
+}
+#ftue-layer.is-intro .ftue-vignette {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 48%, rgba(16, 14, 32, 0.28) 0%, rgba(5, 4, 12, 0.66) 78%);
+}
+
+/* High-Contrast Animated Gauntlet Finger Pointer anchored pixel-exact on target edge */
+.ftue-pointer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 965;
+  transition:
+    left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+.ftue-pointer.is-active {
+  opacity: 1;
+}
+#ftue-layer.is-passive .ftue-pointer.is-active {
+  opacity: 0.88;
+}
+
+.ftue-tap-ripple {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+  border-radius: 50%;
+  border: 2.6px solid #fff3c0;
+  box-shadow:
+    0 0 14px rgba(93, 242, 255, 0.88),
+    0 0 22px rgba(255, 217, 90, 0.56),
+    inset 0 0 10px rgba(93, 242, 255, 0.55);
+  animation: ftueTapRipple 1.15s cubic-bezier(0.18, 0.78, 0.3, 1) infinite;
+}
+.ftue-tap-core {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #5df2ff 48%, rgba(255, 217, 90, 0) 100%);
+  box-shadow: 0 0 14px rgba(93, 242, 255, 0.98);
+  animation: ftueTapCore 1.15s ease-in-out infinite;
+}
+@keyframes ftueTapRipple {
+  0%, 14% { transform: scale(0.24); opacity: 0; }
+  28%     { transform: scale(0.45); opacity: 1; }
+  88%     { transform: scale(1.75); opacity: 0; }
+  100%    { transform: scale(1.8);  opacity: 0; }
+}
+@keyframes ftueTapCore {
+  0%, 100% { transform: scale(0.68); opacity: 0.48; }
+  28%      { transform: scale(1.3);  opacity: 1; }
+  56%      { transform: scale(0.86); opacity: 0.58; }
+}
+
+.ftue-ptr-orient {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ftue-pointer[data-dir="up"]    .ftue-ptr-orient { transform: rotate(0deg); }
+.ftue-pointer[data-dir="down"]  .ftue-ptr-orient { transform: rotate(180deg); }
+.ftue-pointer[data-dir="left"]  .ftue-ptr-orient { transform: rotate(-90deg); }
+.ftue-pointer[data-dir="right"] .ftue-ptr-orient { transform: rotate(90deg); }
+
+.ftue-ptr-bob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  animation: ftueFingerTap 1.15s cubic-bezier(0.32, 0.08, 0.22, 1) infinite;
+}
+@keyframes ftueFingerTap {
+  0%   { transform: translateY(16px) scale(1); }
+  26%  { transform: translateY(1px) scale(0.94); }
+  45%  { transform: translateY(9px) scale(1); }
+  76%  { transform: translateY(19px) scale(1.02); }
+  100% { transform: translateY(16px) scale(1); }
+}
+
+/* Fingertip sits at SVG (30, 5) inside viewBox 64x76 -> CSS (28, 5) on 60x72 */
+.ftue-ptr-svg {
+  position: absolute;
+  left: -28px;
+  top: -5px;
+  width: 60px;
+  height: 72px;
+  overflow: visible;
+  filter:
+    drop-shadow(0 0 2px #040308)
+    drop-shadow(0 6px 12px rgba(0, 0, 0, 0.92))
+    drop-shadow(0 0 14px rgba(93, 242, 255, 0.56));
+}
+
+/* Upright micro TAP / KLIK pill beside gauntlet wrist */
+.ftue-ptr-tag {
+  position: absolute;
+  padding: 2px 7px;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: #0b101a;
+  background: linear-gradient(180deg, #e8ffff 0%, #5df2ff 100%);
+  border: 1.5px solid #0e1726;
+  border-radius: 3px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 12px rgba(93, 242, 255, 0.65);
+  white-space: nowrap;
+  animation: ftueTagFloat 1.15s ease-in-out infinite alternate;
+}
+.ftue-pointer[data-dir="down"]  .ftue-ptr-tag { left: 26px;  top: -52px; }
+.ftue-pointer[data-dir="up"]    .ftue-ptr-tag { left: 26px;  top: 32px; }
+.ftue-pointer[data-dir="right"] .ftue-ptr-tag { left: -74px; top: -32px; }
+.ftue-pointer[data-dir="left"]  .ftue-ptr-tag { left: 32px;  top: -32px; }
+#ftue-layer.is-passive .ftue-ptr-tag { display: none; }
+@keyframes ftueTagFloat {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-3px); }
+}
+
+/* Companion Dialogue Banner with Pop-Out Live Animated Hero Sprite */
+.ftue-whisper {
+  position: fixed;
+  width: min(414px, calc(100vw - 24px));
+  min-height: 108px;
+  padding: 13px 14px 12px 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: auto;
+  z-index: 962;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 12% 72%, color-mix(in srgb, var(--ftue-accent, #ffd95a) 28%, transparent), transparent 58%),
+    linear-gradient(150deg, rgba(28, 22, 22, 0.97) 0%, rgba(13, 11, 18, 0.98) 60%, rgba(7, 6, 12, 0.99) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--ftue-accent, #e5bc60) 76%, #fff4c6);
+  border-radius: 7px;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.86),
+    0 0 28px color-mix(in srgb, var(--ftue-accent, #ffd95a) 20%, transparent),
+    inset 0 1px 0 rgba(255, 242, 196, 0.36);
+  overflow: visible;
+  transition:
+    left 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.ftue-whisper.anim-beat {
+  animation: ftueWhisperIn 0.34s cubic-bezier(0.22, 1.24, 0.36, 1) both;
+}
+.ftue-whisper::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--ftue-accent, #e5bc60) 24%, #fff4c6 55%, #5df2ff 82%, transparent 100%);
+  pointer-events: none;
+}
+@keyframes ftueWhisperIn {
+  from { transform: translateY(12px) scale(0.95); opacity: 0.2; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.ftue-whisper.is-intro,
+.ftue-whisper.is-complete {
+  width: min(444px, calc(100vw - 24px));
+  min-height: 122px;
+  padding: 15px 16px 14px 136px;
+}
+.ftue-whisper.is-celebrate {
+  border-color: #5ef5a8;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.86),
+    0 0 34px rgba(94, 245, 168, 0.38),
+    inset 0 1px 0 rgba(214, 255, 234, 0.5);
+}
+
+/* Pop-Out Live Animated Hero Sprite Canvas */
+.ftue-speaker-stage {
+  position: absolute;
+  left: -26px;
+  bottom: -2px;
+  width: 146px;
+  height: 152px;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.9));
+}
+.ftue-speaker-canvas {
+  width: 146px;
+  height: 152px;
+  display: block;
+}
+.ftue-speaker-plate {
+  position: absolute;
+  left: 22px;
+  bottom: -11px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2.5px 9px;
+  background: linear-gradient(180deg, #fff4cb 0%, var(--ftue-accent, #e5bc60) 100%);
+  border: 1.5px solid #16100a;
+  border-radius: 3px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.84);
+  white-space: nowrap;
+}
+.ftue-sp-name {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: #140d07;
+}
+.ftue-sp-role {
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: rgba(20, 13, 7, 0.78);
+  padding-left: 5px;
+  border-left: 1px solid rgba(20, 13, 7, 0.35);
+}
+
+.ftue-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ftue-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ftue-kicker {
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--ftue-accent, #e5bc60);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ftue-whisper.is-celebrate .ftue-kicker {
+  color: #5ef5a8;
+}
+.ftue-skip-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 224, 150, 0.28);
+  border-radius: 3px;
+  color: #b8c4dc;
+  font-family: var(--font-pixel);
+  font-size: 6.5px;
+  padding: 2px 6px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.ftue-skip-btn:hover {
+  color: #fff2c2;
+  border-color: rgba(255, 217, 90, 0.8);
+  background: rgba(255, 217, 90, 0.18);
+}
+
+.ftue-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff7df;
+  text-shadow: 0 1px 0 #090814;
+  line-height: 1.28;
+}
+.ftue-whisper.is-celebrate .ftue-title {
+  color: #9effcc;
+}
+.ftue-desc {
+  font-size: 8.5px;
+  color: #d6e1f4;
+  line-height: 1.48;
+  min-height: 25px;
+}
+
+.ftue-foot-row {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ftue-pips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ftue-pip {
+  width: 6.5px;
+  height: 6.5px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(232, 193, 102, 0.42);
+  transform: rotate(45deg);
+  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.ftue-pip.is-done {
+  background: #5ef5a8;
+  border-color: #d6ffea;
+}
+.ftue-pip.is-active {
+  background: var(--ftue-accent, #ffd95a);
+  border-color: #fff6cf;
+  box-shadow: 0 0 8px rgba(255, 217, 90, 0.85);
+}
+
+.ftue-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ftue-badge {
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #88f4ff;
+  background: rgba(30, 168, 255, 0.16);
+  border: 1px solid rgba(93, 242, 255, 0.48);
+  border-radius: 3px;
+  padding: 2.5px 7px;
+  white-space: nowrap;
+}
+.ftue-whisper.is-celebrate .ftue-badge {
+  color: #0b2418;
+  background: #5ef5a8;
+  border-color: #d9ffec;
+}
+.ftue-cta-btn {
+  appearance: none;
+  background: linear-gradient(180deg, #ffe796 0%, #d49d35 100%);
+  border: 1.5px solid #fff5d0;
+  border-radius: 4px;
+  color: #1c1208;
+  font-family: var(--font-pixel);
+  font-size: 7.5px;
+  font-weight: 700;
+  padding: 4.5px 11px;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 0 #5b3b12, 0 0 12px rgba(255, 217, 90, 0.36);
+  transition: filter 0.14s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+.ftue-cta-btn:hover { filter: brightness(1.1); }
+.ftue-cta-btn:active { transform: translateY(1px); }
+
+@media (max-width: 640px) {
+  .ftue-whisper,
+  .ftue-whisper.is-intro,
+  .ftue-whisper.is-complete {
+    width: min(332px, calc(100vw - 16px));
+    min-height: 92px;
+    padding: 10px 10px 10px 92px;
+  }
+  .ftue-speaker-stage {
+    left: -18px;
+    width: 106px;
+    height: 114px;
+  }
+  .ftue-speaker-canvas {
+    width: 106px;
+    height: 114px;
+  }
+  .ftue-speaker-plate {
+    left: 14px;
+    font-size: 6.5px;
+  }
+  .ftue-sp-role { display: none; }
+  .ftue-ptr-svg {
+    width: 48px;
+    height: 58px;
+    left: -22px;
+    top: -4px;
+  }
+  .ftue-title { font-size: 9.5px; }
+  .ftue-desc  { font-size: 7.5px; min-height: 22px; }
+}
