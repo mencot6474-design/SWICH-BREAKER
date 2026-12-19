@@ -85,7 +85,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(8, 10, 22, 0.92) 85%);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), rgba(11, 11, 12, 0.92) 85%);
   border-bottom: 1px solid rgba(232, 193, 102, 0.32);
   border-radius: 2px;
   overflow: hidden;
@@ -98,7 +98,7 @@
   font-family: var(--font-pixel);
   font-size: 9px;
   color: var(--ink-on-dark);
-  background: linear-gradient(90deg, rgba(14, 18, 38, 0.94), rgba(22, 26, 52, 0.90), rgba(14, 18, 38, 0.94));
+  background: linear-gradient(90deg, rgba(19, 19, 20, 0.94), rgba(28, 28, 29, 0.90), rgba(19, 19, 20, 0.94));
   border: none;
   border-top: 1px solid rgba(232, 193, 102, 0.5);
   border-bottom: 1px solid rgba(232, 193, 102, 0.5);
@@ -158,7 +158,7 @@
   align-items: flex-start;
   gap: 5px;
   pointer-events: none;
-  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-family: var(--font-title);
   position: relative;
   left: auto;
   top: auto;
@@ -442,7 +442,7 @@
 .hud-hero-portrait {
   position: absolute;
   z-index: 3;
-  background: #0e1322;
+  background: #131314;
   left: 2.25%;
   top: 9.2%;
   width: 19.9%;
@@ -460,13 +460,13 @@
   font-size: 8.5px;
   font-weight: 700;
   color: #b7c8ef;
-  text-shadow: 0 1px 0 #090814;
+  text-shadow: 0 1px 0 #0a0a0b;
   opacity: 0.82;
   position: relative;
   width: 44px;
   height: 44px;
   min-width: 44px;
-  background: linear-gradient(155deg, rgba(16, 20, 34, 0.92), rgba(9, 11, 20, 0.96));
+  background: linear-gradient(155deg, rgba(20, 20, 21, 0.92), rgba(11, 11, 12, 0.96));
   border: 1.5px solid rgba(130, 152, 194, 0.45);
   border-radius: 2px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
@@ -492,7 +492,7 @@
   font-size: 7px;
   font-weight: 700;
   color: rgba(230, 238, 255, 0.92);
-  background: rgba(8, 10, 18, 0.82);
+  background: rgba(10, 10, 11, 0.82);
   padding: 1px 3px;
   line-height: 1;
   letter-spacing: 0.4px;
@@ -518,19 +518,19 @@
 .skill-slot .slot-cd-mask {
   position: absolute;
   height: 0%;
-  background: rgba(7, 5, 18, 0.78);
+  background: rgba(8, 8, 9, 0.78);
   z-index: 3;
   pointer-events: none;
   left: 14.2%;
   right: 18.2%;
   bottom: 18.2%;
 }
-.hs-hero-tile .ht-port-win { position: absolute; overflow: hidden; z-index: 1; background: #090c18; inset: 7.5%; }
+.hs-hero-tile .ht-port-win { position: absolute; overflow: hidden; z-index: 1; background: #0c0c0d; inset: 7.5%; }
 .hs-sq-slot .sq-port-win {
   position: absolute;
   overflow: hidden;
   z-index: 1;
-  background: #090c18;
+  background: #0c0c0d;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -543,14 +543,14 @@
   overflow: hidden;
   z-index: 1;
   display: block;
-  background: #090c18;
+  background: #0c0c0d;
   inset: 7.5%;
 }
 .ul-art-win {
   position: absolute;
   overflow: hidden;
   z-index: 1;
-  background: #090c18;
+  background: #0c0c0d;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -558,7 +558,7 @@
 }
 .hs-hero-tile .ht-name {
   color: var(--ink-on-dark);
-  text-shadow: 0 1px 0 #070912;
+  text-shadow: 0 1px 0 #09090a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -566,7 +566,7 @@
   position: absolute;
   z-index: 2;
   padding: 8px 2px 2px;
-  background: linear-gradient(180deg, rgba(7, 9, 20, 0) 0%, rgba(7, 9, 20, 0.92) 72%);
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0) 0%, rgba(10, 10, 11, 0.92) 72%);
   text-align: center;
   font-size: 6px;
   letter-spacing: 0.25px;
@@ -576,11 +576,11 @@
 }
 .hs-sq-slot .sq-lbl {
   color: var(--ink-on-dark);
-  text-shadow: 0 1px 0 #070912;
+  text-shadow: 0 1px 0 #09090a;
   position: absolute;
   z-index: 2;
   padding: 7px 2px 2px;
-  background: linear-gradient(180deg, rgba(7, 9, 20, 0) 0%, rgba(7, 9, 20, 0.94) 70%);
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0) 0%, rgba(10, 10, 11, 0.94) 70%);
   text-align: center;
   font-size: 5.8px;
   white-space: nowrap;
@@ -1037,7 +1037,7 @@
   font-family: inherit;
   text-align: left;
   color: #d8e2f5;
-  text-shadow: 0 1px 0 #070912;
+  text-shadow: 0 1px 0 #09090a;
   transition: transform 0.12s ease, filter 0.12s ease;
   overflow: hidden;
   min-height: 52px;
@@ -1052,7 +1052,7 @@
   font-size: 7.5px;
   letter-spacing: 0.6px;
   color: #f3e4c3;
-  text-shadow: 0 1px 0 #070912;
+  text-shadow: 0 1px 0 #09090a;
   min-height: 28px;
 }
 .sv-lv-pill {
@@ -1077,7 +1077,7 @@
   font-family: inherit;
   font-size: 7.5px;
   color: var(--gold-soft);
-  text-shadow: 0 1px 0 #070912;
+  text-shadow: 0 1px 0 #09090a;
   min-height: 28px;
 }
 .sr-tpill {
@@ -1088,7 +1088,7 @@
   font-size: 7.5px;
   letter-spacing: 0.6px;
   color: var(--ink-on-dark);
-  text-shadow: 0 1px 0 #070912;
+  text-shadow: 0 1px 0 #09090a;
   min-height: 28px;
 }
 .hud-tactical-btn.active {

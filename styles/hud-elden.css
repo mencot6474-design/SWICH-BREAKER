@@ -1,0 +1,588 @@
+/* ===================== UNIFIED OUTER HUD & FTUE — ELDEN RING ===================== */
+/* Aligns live arena HUD, nav dock, utility drawer, toast, telemetry, boss bar,
+   and FTUE companion card with the matte charcoal + champagne-gold (#c9a96e) modal language. */
+
+/* 1. Hide legacy ornate stretched SVG backplates, UI-kit hole frames & ruby corner brackets */
+.hero-card-svg,
+.hero-port-svg,
+.tel-pill-svg,
+.stage-banner-svg,
+.sb-orn,
+.boss-btn-svg,
+.cur-bar-svg,
+.tr-btn-svg,
+.ud-orn,
+.ev7d-svg,
+.tog-svg-frame,
+.switch-frame-svg,
+.nav-rail-svg,
+.nav-cap,
+.toast-plate,
+.toast-wing,
+.toast-wing-l,
+.toast-wing-r,
+.ul-pedestal-frame {
+  display: none !important;
+}
+
+/* 2. Top-Left Hero Status Card */
+.hud-hero-wrap {
+  background: linear-gradient(90deg, rgba(11, 11, 15, 0.92) 0%, rgba(12, 12, 16, 0.86) 76%, rgba(12, 12, 16, 0.25) 100%) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.48) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.28) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.52) !important;
+  filter: none !important;
+}
+.hud-hero-port-frame {
+  border-radius: 50% !important;
+  border: 1.5px solid #c9a96e !important;
+  overflow: hidden !important;
+  background: #0d0d11 !important;
+  box-shadow: 0 0 12px rgba(201, 169, 110, 0.22) !important;
+}
+.hud-hero-portrait {
+  clip-path: none !important;
+  border-radius: 50% !important;
+}
+.hud-hero-name {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.14em !important;
+  color: #f4ead2 !important;
+}
+.hud-hero-cp {
+  color: #ead6ab !important;
+  font-variant-numeric: tabular-nums;
+}
+.hud-hp-track {
+  background: rgba(8, 8, 12, 0.86) !important;
+  background-image: none !important;
+  border: 1px solid rgba(201, 169, 110, 0.34) !important;
+  border-radius: 1px !important;
+}
+
+/* Squad Chips & Telemetry Pill / Panel */
+.squad-chip {
+  background: rgba(12, 12, 16, 0.88) !important;
+  border: 1px solid rgba(201, 169, 110, 0.32) !important;
+  border-image: none !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.squad-chip.active,
+.squad-chip:hover {
+  border-color: #ead6ab !important;
+  box-shadow: 0 0 10px rgba(201, 169, 110, 0.32) !important;
+  transform: none !important;
+}
+.tel-toggle-pill {
+  background: rgba(12, 12, 16, 0.88) !important;
+  border: 1px solid rgba(201, 169, 110, 0.34) !important;
+  border-image: none !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.tel-panel {
+  background: rgba(11, 11, 15, 0.94) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.52) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.32) !important;
+  border-image: none !important;
+  border-radius: 2px !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68) !important;
+}
+
+/* Guide Quest Strip */
+.guide-quest-pill {
+  background: linear-gradient(90deg, rgba(13, 13, 17, 0.92) 0%, rgba(13, 13, 17, 0.68) 100%) !important;
+  border: 0 !important;
+  border-left: 2px solid #c9a96e !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.22) !important;
+  border-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.guide-quest-pill.ready {
+  border-left-color: #ead6ab !important;
+  background: linear-gradient(90deg, rgba(201, 169, 110, 0.22) 0%, rgba(13, 13, 17, 0.84) 100%) !important;
+}
+
+/* 3. Top-Center Stage Banner & Boss Button */
+.hud-stage-wrap {
+  background: linear-gradient(90deg, rgba(10, 11, 14, 0) 0%, rgba(12, 12, 16, 0.9) 14%, rgba(12, 12, 16, 0.9) 86%, rgba(10, 11, 14, 0) 100%) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.52) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.34) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.hud-stage-name {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.14em !important;
+  color: #f4ead2 !important;
+}
+.hud-stage-bar-track {
+  background: rgba(12, 10, 12, 0.9) !important;
+  border: 1px solid rgba(201, 169, 110, 0.38) !important;
+  border-image: none !important;
+}
+.hud-stage-bar-fill {
+  background: linear-gradient(90deg, #9c793e 0%, #c9a96e 60%, #f3e2bb 100%) !important;
+}
+.hud-boss-btn {
+  background: linear-gradient(180deg, rgba(108, 30, 40, 0.94) 0%, rgba(62, 16, 23, 0.96) 100%) !important;
+  border: 1px solid rgba(201, 169, 110, 0.58) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58) !important;
+  filter: none !important;
+  padding: 0 14px !important;
+}
+.hud-boss-btn.is-locked {
+  background: rgba(16, 14, 16, 0.86) !important;
+  border-color: rgba(201, 169, 110, 0.28) !important;
+  opacity: 0.78 !important;
+  filter: none !important;
+}
+.hud-boss-btn span {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.14em !important;
+  color: #f4ead2 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85) !important;
+}
+.hud-boss-btn.is-locked span {
+  color: #b8aa90 !important;
+}
+
+/* Classic Elden Ring Boss HP Bar & Dungeon Strip */
+.boss-hp-strip,
+.dungeon-hud-strip {
+  background: linear-gradient(90deg, rgba(10, 10, 14, 0) 0%, rgba(12, 12, 16, 0.78) 12%, rgba(12, 12, 16, 0.78) 88%, rgba(10, 10, 14, 0) 100%) !important;
+  border: 0 !important;
+  padding: 6px 14px !important;
+  box-shadow: none !important;
+}
+#boss-name-label,
+#dng-hud-title {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.16em !important;
+  color: #f4ead2 !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9) !important;
+}
+.boss-hp-bar,
+.dng-hud-bar {
+  background: rgba(12, 10, 12, 0.9) !important;
+  border: 1px solid rgba(201, 169, 110, 0.58) !important;
+  border-image: none !important;
+  border-radius: 1px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.72) !important;
+}
+.boss-hp-fill,
+.dng-hud-fill {
+  background: linear-gradient(180deg, #9e2d39 0%, #68141e 100%) !important;
+}
+.dng-hud-sub {
+  color: #d9d0be !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* 4. Top-Right Treasury, Menu Toggle, Utility Drawer & Event Pills */
+.currency-row {
+  background: rgba(12, 12, 16, 0.88) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.5) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5) !important;
+  filter: none !important;
+}
+.currency-pill {
+  filter: none !important;
+  border-image: none !important;
+  background: transparent !important;
+}
+#combo-hud {
+  background: linear-gradient(90deg, rgba(10, 10, 14, 0) 0%, rgba(16, 14, 16, 0.82) 30%, rgba(16, 14, 16, 0.82) 70%, rgba(10, 10, 14, 0) 100%) !important;
+  background-image: linear-gradient(90deg, rgba(10, 10, 14, 0) 0%, rgba(16, 14, 16, 0.82) 30%, rgba(16, 14, 16, 0.82) 70%, rgba(10, 10, 14, 0) 100%) !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.36) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.24) !important;
+}
+.hero-kit-banner {
+  background-image: none !important;
+}
+.currency-val {
+  font-variant-numeric: tabular-nums;
+}
+.hud-tactical-btn {
+  background: rgba(12, 12, 16, 0.9) !important;
+  border: 1px solid rgba(201, 169, 110, 0.44) !important;
+  border-image: none !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  filter: none !important;
+  color: #ead6ab !important;
+}
+.hud-tactical-btn:hover {
+  background: rgba(201, 169, 110, 0.16) !important;
+  border-color: #ead6ab !important;
+}
+
+.hud-util-drawer {
+  background: rgba(12, 12, 16, 0.96) !important;
+  border: 0 !important;
+  border-top: 1px solid #c9a96e !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.38) !important;
+  border-image: none !important;
+  border-radius: 2px !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.8) !important;
+  padding: 12px 10px 10px !important;
+}
+.hud-util-head {
+  border-bottom: 1px solid rgba(201, 169, 110, 0.2) !important;
+  padding-bottom: 6px !important;
+}
+.hud-util-title {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.18em !important;
+  color: #ead6ab !important;
+}
+.hud-util-tag {
+  color: #8f939c !important;
+  letter-spacing: 0.12em !important;
+}
+.hud-util-drawer .util-pill-btn {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(201, 169, 110, 0.2) !important;
+  border-image: none !important;
+  border-radius: 2px !important;
+  color: #e6dfd0 !important;
+  box-shadow: none !important;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.hud-util-drawer .util-pill-btn:hover {
+  background: rgba(201, 169, 110, 0.14) !important;
+  border-color: rgba(201, 169, 110, 0.56) !important;
+  color: #fff6de !important;
+  transform: none !important;
+}
+.util-ico-box {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.hud-event7d-btn {
+  background: linear-gradient(90deg, rgba(16, 13, 18, 0.92) 0%, rgba(12, 12, 16, 0.72) 100%) !important;
+  border: 0 !important;
+  border-left: 2px solid #c9a96e !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.24) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+  filter: none !important;
+}
+.hud-event7d-btn:hover {
+  background: linear-gradient(90deg, rgba(201, 169, 110, 0.2) 0%, rgba(12, 12, 16, 0.85) 100%) !important;
+}
+.ev7d-hud-txt b {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.1em !important;
+  color: #f4ead2 !important;
+}
+
+.dng-hud-exit {
+  border-image: none !important;
+  border: 1px solid rgba(196, 84, 96, 0.65) !important;
+  border-radius: 2px !important;
+  background: rgba(110, 28, 38, 0.88) !important;
+  color: #f5dce0 !important;
+  padding: 2px 10px !important;
+}
+
+/* 5. Bottom Combat Controls & Navigation Dock */
+.toggle-stack {
+  background: rgba(12, 12, 16, 0.84) !important;
+  border: 1px solid rgba(201, 169, 110, 0.26) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.toggle-stack.is-on {
+  border-color: rgba(201, 169, 110, 0.65) !important;
+  background: rgba(201, 169, 110, 0.14) !important;
+}
+.switch-burst-btn {
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(201, 169, 110, 0.72) !important;
+  background: radial-gradient(circle at 50% 42%, rgba(84, 22, 32, 0.96) 0%, rgba(14, 12, 16, 0.98) 76%) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72), 0 0 18px rgba(201, 169, 110, 0.2) !important;
+}
+.switch-burst-btn.ready:hover {
+  border-color: #f3e2bb !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.78), 0 0 22px rgba(201, 169, 110, 0.42) !important;
+}
+
+.nav-dock {
+  background: linear-gradient(90deg, rgba(10, 11, 14, 0) 0%, rgba(12, 12, 16, 0.92) 8%, rgba(12, 12, 16, 0.95) 50%, rgba(12, 12, 16, 0.92) 92%, rgba(10, 11, 14, 0) 100%) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.56) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.28) !important;
+  border-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.68) !important;
+  backdrop-filter: blur(8px);
+}
+.nav-tab-btn {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  color: #b7b3a8 !important;
+  transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.nav-tab-btn span {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.12em !important;
+  color: inherit !important;
+}
+.nav-tab-btn:hover,
+.nav-tab-btn.active {
+  color: #f4ead2 !important;
+  background: rgba(201, 169, 110, 0.1) !important;
+  background-image: none !important;
+  border-bottom-color: rgba(201, 169, 110, 0.68) !important;
+  transform: none !important;
+}
+
+/* 6. Toast Banner — Fading Elden Ring Ribbon */
+#toast {
+  background: linear-gradient(90deg, rgba(10, 11, 14, 0) 0%, rgba(12, 12, 16, 0.92) 14%, rgba(12, 12, 16, 0.94) 86%, rgba(10, 11, 14, 0) 100%) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.55) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.42) !important;
+  border-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(6px);
+}
+#toast.toast-warn {
+  border-top-color: rgba(204, 88, 102, 0.72) !important;
+  border-bottom-color: rgba(204, 88, 102, 0.5) !important;
+}
+#toast.toast-reward {
+  border-top-color: rgba(234, 214, 171, 0.85) !important;
+  border-bottom-color: rgba(201, 169, 110, 0.65) !important;
+}
+#toast.toast-boss {
+  border-top-color: rgba(214, 72, 86, 0.85) !important;
+  border-bottom-color: rgba(201, 169, 110, 0.58) !important;
+}
+
+/* 7. FTUE Companion Whisper Card — Aligned to Elden Ring Hairline */
+.ftue-whisper {
+  background: linear-gradient(90deg, rgba(11, 11, 15, 0.96) 0%, rgba(13, 13, 18, 0.97) 88%, rgba(10, 10, 14, 0.88) 100%) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.68) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.48) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.84) !important;
+}
+.ftue-whisper::before {
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent 0%, #c9a96e 30%, #ead6ab 50%, #c9a96e 70%, transparent 100%) !important;
+}
+.ftue-whisper.is-celebrate {
+  border-top-color: #6ee7b7 !important;
+  border-bottom-color: rgba(110, 231, 183, 0.55) !important;
+}
+.ftue-speaker-plate {
+  background: #121216 !important;
+  border: 1px solid #c9a96e !important;
+  border-radius: 1px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8) !important;
+}
+.ftue-sp-name {
+  color: #f4ead2 !important;
+}
+.ftue-sp-role {
+  color: #c9a96e !important;
+  border-left-color: rgba(201, 169, 110, 0.35) !important;
+}
+.ftue-kicker {
+  color: #c9a96e !important;
+  letter-spacing: 0.16em !important;
+}
+.ftue-skip-btn {
+  border-radius: 2px !important;
+  border-color: rgba(201, 169, 110, 0.32) !important;
+  background: transparent !important;
+  color: #9da1ab !important;
+}
+.ftue-skip-btn:hover {
+  color: #f4ead2 !important;
+  border-color: #ead6ab !important;
+  background: rgba(201, 169, 110, 0.12) !important;
+}
+.ftue-badge {
+  color: #ead6ab !important;
+  background: rgba(201, 169, 110, 0.1) !important;
+  border: 1px solid rgba(201, 169, 110, 0.42) !important;
+  border-radius: 2px !important;
+}
+.ftue-cta-btn {
+  background: linear-gradient(180deg, #dbc08a 0%, #ba9657 100%) !important;
+  border: 1px solid #f2e1b8 !important;
+  border-radius: 2px !important;
+  color: #121317 !important;
+  box-shadow: 0 2px 10px rgba(201, 169, 110, 0.24) !important;
+}
+.ftue-pip.is-done {
+  background: #6ee7b7 !important;
+  border-color: #d6ffea !important;
+}
+.ftue-pip.is-active {
+  background: #ead6ab !important;
+  border-color: #fff6de !important;
+  box-shadow: 0 0 8px rgba(201, 169, 110, 0.72) !important;
+}
+.ftue-ptr-tag {
+  background: linear-gradient(180deg, #f3e2bb 0%, #c9a96e 100%) !important;
+  color: #121317 !important;
+  border: 1px solid #121317 !important;
+  border-radius: 2px !important;
+}
+
+/* Unlock Showcase Card Alignment */
+.ul-card {
+  background-image: none !important;
+  background: linear-gradient(90deg, rgba(11, 11, 15, 0.94) 0%, rgba(14, 14, 19, 0.97) 50%, rgba(11, 11, 15, 0.94) 100%) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.72) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.48) !important;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.88) !important;
+}
+.ul-card::before { display: none !important; }
+.ul-accent-bar { display: none !important; }
+.ul-title {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.14em !important;
+}
+#ul-stage-pill,
+.ul-stage-pill {
+  border-image: none !important;
+  border: 1px solid rgba(201, 169, 110, 0.45) !important;
+  background: rgba(201, 169, 110, 0.12) !important;
+  background-image: none !important;
+  color: #ead6ab !important;
+  border-radius: 2px !important;
+}
+
+/* 8. Switch Cut-In & Relic Resonance Banners — Elden Ring Fading Hairlines */
+#switch-cutin {
+  background: linear-gradient(90deg, rgba(11, 11, 15, 0.94) 0%, rgba(12, 12, 16, 0.78) 64%, rgba(12, 12, 16, 0) 100%) !important;
+  background-image: linear-gradient(90deg, rgba(11, 11, 15, 0.94) 0%, rgba(12, 12, 16, 0.78) 64%, rgba(12, 12, 16, 0) 100%) !important;
+  border: 0 !important;
+  border-left: 2px solid #c9a96e !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.48) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.34) !important;
+  border-radius: 0 !important;
+  width: clamp(260px, 28vw, 356px) !important;
+  height: auto !important;
+  padding: 10px 36px 10px 14px !important;
+  gap: 12px !important;
+  backdrop-filter: blur(6px);
+  transform: translate(-36px, -50%) !important;
+  box-shadow: none !important;
+}
+#switch-cutin.show {
+  transform: translate(0, -50%) !important;
+}
+#cutin-portrait {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 1.5px solid #c9a96e !important;
+  filter: none !important;
+  box-shadow: 0 0 12px rgba(201, 169, 110, 0.28) !important;
+}
+.cutin-tag {
+  font-family: var(--font-ui) !important;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2em !important;
+  color: #c9a96e !important;
+  text-shadow: none !important;
+}
+.cutin-name {
+  font-family: var(--font-title) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  color: #f4ead2 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
+}
+.cutin-skill {
+  font-family: var(--font-ui) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+  color: #b8b3a6 !important;
+  text-shadow: none !important;
+}
+
+#relic-res-banner {
+  background: linear-gradient(270deg, rgba(11, 11, 15, 0.94) 0%, rgba(12, 12, 16, 0.78) 68%, rgba(12, 12, 16, 0) 100%) !important;
+  border: 0 !important;
+  border-right: 2px solid var(--rr-col, #c9a96e) !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.42) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(6px);
+  padding: 10px 14px 10px 32px !important;
+  transform: translate(36px, -50%) !important;
+}
+#relic-res-banner.show {
+  transform: translate(0, -50%) !important;
+}
+.rr-ico-box {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(12, 12, 16, 0.92) !important;
+  border: 1px solid rgba(201, 169, 110, 0.56) !important;
+  box-shadow: none !important;
+}
+.rr-eyebrow {
+  font-family: var(--font-ui) !important;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2em !important;
+  color: var(--rr-col, #c9a96e) !important;
+  text-shadow: none !important;
+}
+.rr-title {
+  font-family: var(--font-title) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  color: #f4ead2 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
+}
+.rr-sub {
+  font-family: var(--font-ui) !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+  color: #b8b3a6 !important;
+  text-shadow: none !important;
+}
+@media (max-width: 720px) {
+  #relic-res-banner {
+    transform: translate(30px, 0) !important;
+  }
+  #relic-res-banner.show {
+    transform: translate(0, 0) !important;
+  }
+}

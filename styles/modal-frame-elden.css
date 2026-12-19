@@ -499,7 +499,16 @@
 .modal-body .pf-avatar-halo-svg,
 .modal-body .pf-card-crest,
 .modal-body .hs-drawer-crest,
-.modal-body .pf-lo-ico-svg {
+.modal-body .pf-lo-ico-svg,
+.modal-body .gs2-port-crest,
+.modal-body .dn2-pa-crest,
+.modal-body .dn2-wbg-crest {
+  display: none !important;
+}
+.modal-body .cx-summary-bar::before,
+.modal-body .cx-summary-bar::after,
+.modal-body .cx-ins-port::before,
+.modal-body .cx-ins-port::after {
   display: none !important;
 }
 
@@ -704,6 +713,1106 @@
 .modal-body .dn2-raid-card.is-active {
   border-color: var(--tc, var(--er-gold)) !important;
   box-shadow: inset 2px 0 0 var(--tc, var(--er-gold)) !important;
+}
+
+/* ---------- 8. CLEAN PROFILE DOSSIER (.pfe-*) — ELDEN RING ---------- */
+.pfe-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.34fr);
+  gap: 32px;
+  padding: 6px 8px 10px;
+  color: var(--er-ivory);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.pfe-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 24px;
+  border-right: 1px solid rgba(201, 169, 110, 0.16);
+}
+.pfe-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.pfe-head-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.22);
+}
+.pfe-kicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--er-gold);
+}
+.pfe-status {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid rgba(201, 169, 110, 0.28);
+  border-radius: 2px;
+  padding: 3px 9px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--er-muted);
+  cursor: pointer;
+}
+.pfe-status i {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: #8f939c;
+}
+.pfe-status.is-online { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.42); }
+.pfe-status.is-online i { background: #6ee7b7; box-shadow: 0 0 8px rgba(110, 231, 183, 0.6); }
+.pfe-status.is-warn { color: #ead6ab; border-color: rgba(234, 214, 171, 0.42); }
+.pfe-status.is-warn i { background: #ead6ab; }
+
+.pfe-avatar-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 4px;
+}
+.pfe-av-btn {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--er-gold);
+  background: #101015;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(201, 169, 110, 0.14);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.pfe-av-btn:hover { transform: scale(1.03); border-color: var(--er-gold-hi); }
+.pfe-av-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pfe-av-edit {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 4px 0;
+  background: rgba(10, 10, 14, 0.84);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--er-gold-hi);
+}
+.pfe-rank-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-top: 1px solid rgba(201, 169, 110, 0.28);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.28);
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--er-gold-hi);
+}
+.pfe-rank-line img { width: 16px; height: 16px; object-fit: contain; }
+
+.pfe-field { display: flex; flex-direction: column; gap: 6px; }
+.pfe-lbl {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--er-muted);
+  text-transform: uppercase;
+}
+.pfe-input-row { display: flex; gap: 8px; align-items: stretch; }
+.pfe-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.pfe-uid-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.pfe-uid-val {
+  font-size: 11.5px;
+  color: var(--er-gold-hi);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.pfe-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pfe-av-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+.pfe-av-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 170px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.pfe-av-opt {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--er-muted);
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+.pfe-av-opt img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.pfe-av-opt span { font-size: 8.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pfe-av-opt:hover { border-color: rgba(201, 169, 110, 0.52); color: var(--er-ivory); }
+.pfe-av-opt.is-active { border-color: var(--er-gold); background: rgba(201, 169, 110, 0.14); color: var(--er-gold-hi); }
+
+.pfe-cp-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.34);
+}
+.pfe-cp-num {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #f6ebd1;
+  line-height: 1.1;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.pfe-cp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--er-muted);
+}
+.pfe-cp-meta b { color: var(--er-gold-hi); font-weight: 600; }
+
+.pfe-sec { display: flex; flex-direction: column; gap: 10px; }
+.pfe-sec-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.22);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--er-gold);
+}
+.pfe-sec-line small { font-size: 9.5px; color: var(--er-muted); letter-spacing: 0.12em; font-weight: 500; }
+
+.pfe-rec-grid,
+.pfe-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+.pfe-rec {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 0 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pfe-rec small { font-size: 9.5px; letter-spacing: 0.12em; color: var(--er-muted); }
+.pfe-rec b { font-size: 13px; font-weight: 600; color: var(--er-ivory); font-variant-numeric: tabular-nums; }
+
+.pfe-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  color: var(--er-muted);
+}
+.pfe-stat b { color: var(--er-gold-hi); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.pfe-bonus-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 10.5px;
+  color: var(--er-muted);
+  padding-top: 2px;
+}
+.pfe-bonus-line span { white-space: nowrap; }
+
+.pfe-squad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.pfe-slot {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  border-radius: 2px;
+  color: var(--er-ivory);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.pfe-slot:hover:not(.is-empty) { border-color: var(--er-gold); background: rgba(201, 169, 110, 0.1); }
+.pfe-slot.is-empty {
+  justify-content: center;
+  border-style: dashed;
+  color: var(--er-muted);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  cursor: default;
+}
+.pfe-slot img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(201, 169, 110, 0.5); flex-shrink: 0; }
+.pfe-slot-meta { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.pfe-slot-meta b { font-family: 'Cinzel', Georgia, serif; font-size: 11px; letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pfe-slot-meta small { font-size: 9.5px; color: var(--er-muted); }
+.pfe-stars { font-size: 9.5px; color: var(--er-gold); letter-spacing: 1px; }
+
+.pfe-loadout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pfe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid rgba(201, 169, 110, 0.24);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 10.5px;
+  color: var(--er-ivory);
+}
+.pfe-chip.is-muted { color: var(--er-muted); }
+.pfe-chip img { width: 16px; height: 16px; object-fit: contain; }
+.pfe-chip b { font-weight: 500; }
+.pfe-chip small { font-size: 9px; color: var(--er-gold); letter-spacing: 0.08em; }
+
+@media (max-width: 780px) {
+  .pfe-wrap { grid-template-columns: 1fr; gap: 22px; }
+  .pfe-left { padding-right: 0; border-right: 0; padding-bottom: 18px; border-bottom: 1px solid rgba(201, 169, 110, 0.16); }
+  .pfe-rec-grid, .pfe-stat-grid, .pfe-squad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pfe-cp-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .pfe-cp-meta { align-items: flex-start; }
+}
+
+/* ---------- 9. BOSS, AFK & DUNGEON BOXES — REMOVE LEGACY DARK BLUE ---------- */
+.modal-body .us-header-strip {
+  background: rgba(18, 17, 19, 0.86) !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.28) !important;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.28) !important;
+  border-radius: 2px !important;
+}
+.modal-body .us-header-strip .cyan,
+.modal-body .us-afk-sub,
+.modal-body .us-afk-card .lbl {
+  color: var(--er-gold) !important;
+  letter-spacing: 0.1em !important;
+}
+.modal-body .us-afk-altar,
+.modal-body .us-afk-ledger {
+  background: rgba(16, 15, 17, 0.88) !important;
+  border: 1px solid rgba(201, 169, 110, 0.28) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.modal-body .us-afk-card {
+  background: rgba(24, 23, 25, 0.84) !important;
+  border: 1px solid rgba(201, 169, 110, 0.24) !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.45) !important;
+  border-radius: 2px !important;
+}
+.modal-body .dng-subtab-btn {
+  background: rgba(16, 15, 18, 0.88) !important;
+  border: 1px solid rgba(201, 169, 110, 0.24) !important;
+  border-radius: 2px !important;
+}
+.modal-body .dng-portal-boss-tag {
+  background: linear-gradient(180deg, rgba(12, 12, 15, 0) 0%, rgba(12, 12, 15, 0.92) 68%) !important;
+  color: var(--er-gold-hi) !important;
+}
+.modal-body .dn2-xmas-banner-chip,
+.modal-body .dn2-wb-banner-chip {
+  background: rgba(18, 17, 20, 0.82) !important;
+  border: 1px solid rgba(201, 169, 110, 0.26) !important;
+  border-left: 2px solid var(--er-gold) !important;
+  border-radius: 2px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.modal-body .dn2-xbc-gem {
+  background: var(--er-gold) !important;
+  box-shadow: 0 0 6px rgba(201, 169, 110, 0.5) !important;
+}
+.modal-body .dn2-xbc-head b {
+  color: var(--er-ivory) !important;
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.1em !important;
+}
+.modal-body .dn2-xbc-pill,
+.modal-body .dn2-wb-stat-pill,
+.modal-body .dn2-wb-phase-pill {
+  background: rgba(12, 12, 15, 0.86) !important;
+  border: 1px solid rgba(201, 169, 110, 0.24) !important;
+  border-radius: 2px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  color: var(--er-muted) !important;
+}
+.modal-body .dn2-xbc-pill b {
+  color: var(--er-ivory) !important;
+}
+.modal-body .dn2-xbc-pill.is-best {
+  border-color: rgba(201, 169, 110, 0.48) !important;
+}
+.modal-body .dn2-xmas-unit {
+  background: rgba(18, 17, 20, 0.82) !important;
+  border: 1px solid rgba(201, 169, 110, 0.2) !important;
+  border-left: 2px solid rgba(201, 169, 110, 0.5) !important;
+  border-radius: 2px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+.modal-body .dn2-xmas-unit.is-boss {
+  background: linear-gradient(90deg, rgba(46, 20, 24, 0.52) 0%, rgba(16, 15, 18, 0.9) 62%) !important;
+  border-color: rgba(201, 169, 110, 0.34) !important;
+  border-left: 2px solid #b53a48 !important;
+}
+.modal-body .dn2-xu-win {
+  background: radial-gradient(circle at 50% 44%, rgba(201, 169, 110, 0.14), rgba(10, 10, 12, 0.96)) !important;
+  border-radius: 2px !important;
+}
+.modal-body .dn2-xu-role {
+  background: rgba(12, 12, 15, 0.9) !important;
+  border: 1px solid rgba(201, 169, 110, 0.35) !important;
+  color: var(--er-gold-hi) !important;
+  clip-path: none !important;
+}
+.modal-body .dn2-xu-desc {
+  color: var(--er-muted) !important;
+}
+.modal-body .dn2-raid-stage,
+.modal-body .dn2-raid-stage.theme-xmas,
+.modal-body .dn2-raid-stage.theme-wb {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(201, 169, 110, 0.1) 0%, transparent 66%),
+    rgba(14, 14, 17, 0.88) !important;
+  border: 1px solid rgba(201, 169, 110, 0.26) !important;
+  border-radius: 2px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+.modal-body .dn2-raid-stage.theme-xmas .dn2-titan-intel,
+.modal-body .dn2-raid-stage.theme-wb .dn2-titan-intel {
+  background: rgba(12, 12, 15, 0.86) !important;
+  border: 1px solid rgba(201, 169, 110, 0.26) !important;
+  border-radius: 2px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+.modal-body .dn2-wb-grade-row {
+  background: rgba(18, 17, 20, 0.8) !important;
+  border: 1px solid rgba(201, 169, 110, 0.2) !important;
+  border-left: 2px solid var(--gc, #c9a96e) !important;
+  border-radius: 2px !important;
+  filter: none !important;
+}
+.modal-body .dn2-wb-grade-row.is-claimable {
+  background: rgba(46, 36, 20, 0.56) !important;
+  border-color: rgba(201, 169, 110, 0.58) !important;
+}
+.modal-body .sm2-xmas-strip {
+  background: rgba(18, 17, 20, 0.86) !important;
+  border: 1px solid rgba(201, 169, 110, 0.28) !important;
+  border-radius: 2px !important;
+  clip-path: none !important;
+  color: var(--er-ivory) !important;
+}
+.modal-body .sm2-xmas-strip b {
+  color: var(--er-gold-hi) !important;
+}
+.modal-body .dn2-tab-btn.is-xmas.ns-pill-idle span,
+.modal-body .dn2-tab-btn.is-wb.ns-pill-idle span {
+  color: var(--er-gold-hi) !important;
+}
+
+/* ---------- 9B. ELDEN RING TALISMAN / RELIC CARD FRAMES ---------- */
+/* Replaces plain CSS boxes & legacy pixel card frames with carved obsidian slate,
+   double-hairline brass recess, forged-gold corner filigree, and centered altar glow.
+   Uses ::before exclusively so ::after GPU sheen sweeps stay intact. */
+.modal-body .sm2-fh-card,
+.modal-body .gr2-tile,
+.modal-body .gr2-insp-relic,
+.modal-body .gv-relic-card,
+.modal-body .gs-tarot-card,
+.modal-body .gs-sel-crest,
+.sv-loot-card {
+  --er-card-tc: var(--tc, #c9a96e);
+  position: relative;
+  border-radius: 1px !important;
+  border: 1px solid color-mix(in srgb, var(--er-card-tc) 46%, rgba(201, 169, 110, 0.34)) !important;
+  border-top: 1px solid color-mix(in srgb, var(--er-card-tc) 78%, #f4ead2) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--er-card-tc) 58%, rgba(160, 128, 76, 0.5)) !important;
+  background-color: #100f12 !important;
+  background-image:
+    radial-gradient(ellipse 72% 48% at 50% 42%, color-mix(in srgb, var(--er-card-tc) 16%, transparent) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(201, 169, 110, 0.08) 0%, rgba(14, 13, 16, 0.22) 22%, rgba(8, 8, 10, 0.58) 100%) !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(8, 8, 10, 0.86),
+    inset 0 0 0 4px color-mix(in srgb, var(--er-card-tc) 26%, rgba(201, 169, 110, 0.16)),
+    inset 0 18px 26px rgba(0, 0, 0, 0.36),
+    inset 0 -16px 22px rgba(0, 0, 0, 0.52),
+    0 10px 24px rgba(0, 0, 0, 0.68) !important;
+  filter: none !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease !important;
+}
+
+/* Engraved forged-gold corner brackets (4 crisp 1px L-ticks) + top/bottom diamond clasp */
+.modal-body .sm2-fh-card::before,
+.modal-body .gr2-tile::before,
+.modal-body .gr2-insp-relic::before,
+.modal-body .gv-relic-card::before,
+.modal-body .gs-tarot-card::before,
+.modal-body .gs-sel-crest::before,
+.sv-loot-card::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    /* Top-left L */
+    linear-gradient(color-mix(in srgb, var(--er-card-tc) 82%, #f4ead2), color-mix(in srgb, var(--er-card-tc) 82%, #f4ead2)) left top / 9px 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--er-card-tc) 82%, #f4ead2), color-mix(in srgb, var(--er-card-tc) 82%, #f4ead2)) left top / 1px 9px no-repeat,
+    /* Top-right L */
+    linear-gradient(color-mix(in srgb, var(--er-card-tc) 82%, #f4ead2), color-mix(in srgb, var(--er-card-tc) 82%, #f4ead2)) right top / 9px 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--er-card-tc) 82%, #f4ead2), color-mix(in srgb, var(--er-card-tc) 82%, #f4ead2)) right top / 1px 9px no-repeat,
+    /* Bottom-left L */
+    linear-gradient(color-mix(in srgb, var(--er-card-tc) 68%, #c9a96e), color-mix(in srgb, var(--er-card-tc) 68%, #c9a96e)) left bottom / 9px 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--er-card-tc) 68%, #c9a96e), color-mix(in srgb, var(--er-card-tc) 68%, #c9a96e)) left bottom / 1px 9px no-repeat,
+    /* Bottom-right L */
+    linear-gradient(color-mix(in srgb, var(--er-card-tc) 68%, #c9a96e), color-mix(in srgb, var(--er-card-tc) 68%, #c9a96e)) right bottom / 9px 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--er-card-tc) 68%, #c9a96e), color-mix(in srgb, var(--er-card-tc) 68%, #c9a96e)) right bottom / 1px 9px no-repeat,
+    /* Top center crest line */
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--er-card-tc) 90%, #fff4d6), transparent) center top / 46% 1px no-repeat,
+    /* Bottom center crest line */
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--er-card-tc) 65%, #c9a96e), transparent) center bottom / 38% 1px no-repeat;
+}
+
+/* Keep card content stacked cleanly above filigree overlay */
+.modal-body .sm2-fh-card > *,
+.modal-body .gr2-tile > *,
+.modal-body .gr2-insp-relic > *,
+.modal-body .gv-relic-card > *,
+.modal-body .gs-tarot-card > *,
+.modal-body .gs-sel-crest > *,
+.sv-loot-card > *:not(img.lc-frame) {
+  position: relative;
+  z-index: 3;
+}
+.modal-body .gr2-tile .gr2-tile-eq,
+.modal-body .gr2-tile .gr2-tile-ready,
+.modal-body .gr2-tile .gr2-tile-rank,
+.modal-body .gv-relic-card .gv-eq-seal,
+.modal-body .gr2-insp-relic .gr2-insp-lock {
+  position: absolute;
+  z-index: 5;
+}
+
+/* Showcase cards (Shop Forge / Gear Inspector / Summon Reveal) get richer diamond notch + glow */
+.modal-body .sm2-fh-card {
+  overflow: visible !important;
+  background-image:
+    radial-gradient(ellipse 76% 52% at 50% 44%, color-mix(in srgb, var(--er-card-tc) 22%, transparent) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(234, 214, 171, 0.08) 0%, rgba(16, 15, 18, 0.2) 28%, rgba(6, 6, 8, 0.68) 100%) !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(8, 8, 10, 0.9),
+    inset 0 0 0 4px color-mix(in srgb, var(--er-card-tc) 34%, rgba(201, 169, 110, 0.24)),
+    inset 0 22px 32px color-mix(in srgb, var(--er-card-tc) 8%, transparent),
+    0 12px 28px rgba(0, 0, 0, 0.72),
+    0 0 18px color-mix(in srgb, var(--er-card-tc) 14%, transparent) !important;
+}
+.modal-body .sm2-fh-slot {
+  font-family: var(--font-title) !important;
+  font-size: 7.5px !important;
+  letter-spacing: 0.16em !important;
+  color: var(--er-gold-hi) !important;
+}
+.modal-body .sm2-fh-name {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.05em !important;
+  color: var(--er-ivory) !important;
+}
+.modal-body .sm2-fh-card::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #141214;
+  border: 1px solid color-mix(in srgb, var(--er-card-tc) 88%, #fff4d6);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--er-card-tc) 62%, transparent);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Compact Vault / Roster tiles scale corner brackets delicately */
+.modal-body .gr2-tile::before {
+  inset: 2px;
+  background-size: 6px 1px, 1px 6px, 6px 1px, 1px 6px, 6px 1px, 1px 6px, 6px 1px, 1px 6px, 42% 1px, 34% 1px;
+}
+
+/* High-tier luster (LR+, GOD, equipped) */
+.modal-body .gr2-tile.tier-god,
+.modal-body .gv-relic-card.tier-god:not(.locked),
+.sv-loot-card.tier-god {
+  border-color: rgba(234, 214, 171, 0.72) !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(8, 8, 10, 0.88),
+    inset 0 0 0 4px rgba(234, 214, 171, 0.36),
+    inset 0 18px 28px rgba(234, 214, 171, 0.1),
+    0 10px 26px rgba(0, 0, 0, 0.74),
+    0 0 14px rgba(234, 214, 171, 0.2) !important;
+}
+.modal-body .gr2-tile.tier-lr_plus,
+.modal-body .gv-relic-card.tier-lr_plus:not(.locked),
+.sv-loot-card.tier-lr_plus {
+  border-color: rgba(224, 168, 92, 0.68) !important;
+}
+.modal-body .gr2-tile.is-equipped {
+  box-shadow:
+    inset 0 0 0 3px rgba(8, 8, 10, 0.88),
+    inset 0 0 0 4px rgba(234, 214, 171, 0.42),
+    0 0 14px rgba(201, 169, 110, 0.32),
+    0 8px 20px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Hover / Selected / Active states */
+.modal-body .gr2-tile:hover:not(.is-locked),
+.modal-body .gv-relic-card:hover:not(:disabled),
+.modal-body .gs-tarot-card:hover {
+  border-color: color-mix(in srgb, var(--er-card-tc) 86%, #fff4d6) !important;
+  background-color: #171519 !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(8, 8, 10, 0.82),
+    inset 0 0 0 4px color-mix(in srgb, var(--er-card-tc) 44%, rgba(234, 214, 171, 0.32)),
+    0 12px 26px rgba(0, 0, 0, 0.76),
+    0 0 16px color-mix(in srgb, var(--er-card-tc) 22%, transparent) !important;
+}
+.modal-body .gr2-tile.is-selected,
+.modal-body .gs-tarot-card.active {
+  border-color: var(--er-gold-hi) !important;
+  border-top-color: #fff6df !important;
+  background-color: #1d1914 !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(10, 9, 8, 0.86),
+    inset 0 0 0 4px rgba(234, 214, 171, 0.48),
+    0 0 18px rgba(201, 169, 110, 0.34),
+    0 10px 24px rgba(0, 0, 0, 0.75) !important;
+}
+.modal-body .gr2-tile.is-locked,
+.modal-body .gv-relic-card.locked {
+  background-color: #0d0d0f !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.45)) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-top-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(7, 7, 9, 0.9),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.05) !important;
+}
+.modal-body .gr2-tile.is-locked::before,
+.modal-body .gv-relic-card.locked::before {
+  opacity: 0.25;
+}
+.sv-loot-card img.lc-frame {
+  display: none !important;
+}
+.modal-body .hs-roster-drawer,
+.modal-body .mis-card {
+  border-image: none !important;
+  background: rgba(15, 14, 17, 0.92) !important;
+  border: 1px solid rgba(201, 169, 110, 0.28) !important;
+  border-radius: 1px !important;
+  box-shadow: inset 0 0 0 3px rgba(8, 8, 10, 0.78), inset 0 0 0 4px rgba(201, 169, 110, 0.12) !important;
+}
+
+/* ---------- 10. COMPLETE UI-KIT PURGE — SOCKETS, PILLS, BACKDROPS ---------- */
+/* Hide all remaining pixel hole-frame overlays (ui_v3_frame_active/idle_hole.png) */
+.modal-body .dn2-rc-frame,
+.modal-body .gr2-eq-frame,
+.modal-body .gs2-ico-frame,
+.modal-body .tc-frame,
+.modal-body .ht-frame,
+.modal-body .sq-bg,
+.modal-body .sm2-rc-frame {
+  display: none !important;
+}
+
+/* Replace stripped pixel sockets with carved obsidian + double-hairline brass recess */
+.modal-body .dn2-rc-sock,
+.modal-body .gr2-eq-sock,
+.modal-body .gs2-ico-wrap,
+.modal-body .sm2-rc-sock {
+  background: radial-gradient(circle at 50% 42%, rgba(201, 169, 110, 0.1) 0%, rgba(12, 12, 14, 0.96) 76%) !important;
+  border: 1px solid rgba(201, 169, 110, 0.42) !important;
+  border-radius: 1px !important;
+  box-shadow: inset 0 0 0 2px rgba(7, 7, 9, 0.88), inset 0 0 0 3px rgba(201, 169, 110, 0.14) !important;
+  overflow: hidden;
+}
+.modal-body .dn2-raid-card.is-active .dn2-rc-sock,
+.modal-body .dn2-xmas-unit.is-boss .dn2-rc-sock {
+  border-color: var(--er-gold-hi) !important;
+  box-shadow: inset 0 0 0 2px rgba(7, 7, 9, 0.88), 0 0 10px rgba(201, 169, 110, 0.24) !important;
+}
+.modal-body .hs-tarot-card,
+.modal-body .hs-hero-tile,
+.modal-body .hs-sq-slot {
+  background: radial-gradient(ellipse at 50% 38%, rgba(201, 169, 110, 0.08) 0%, rgba(13, 13, 15, 0.94) 76%) !important;
+  border: 1px solid rgba(201, 169, 110, 0.34) !important;
+  border-top-color: rgba(234, 214, 171, 0.52) !important;
+  border-radius: 1px !important;
+  box-shadow: inset 0 0 0 2px rgba(8, 8, 10, 0.86), inset 0 0 0 3px rgba(201, 169, 110, 0.12) !important;
+  overflow: hidden;
+}
+.modal-body .hs-tarot-card.active,
+.modal-body .hs-hero-tile.selected,
+.modal-body .hs-sq-slot.armed {
+  border-color: var(--er-gold-hi) !important;
+  border-top-color: #fff6df !important;
+  box-shadow: inset 0 0 0 2px rgba(8, 8, 10, 0.84), inset 0 0 0 3px rgba(234, 214, 171, 0.36), 0 0 12px rgba(201, 169, 110, 0.3) !important;
+}
+.modal-body .hs-hero-tile.locked {
+  opacity: 0.56;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.modal-body .hs-hero-tile .ht-port-win,
+.modal-body .hs-sq-slot .sq-port-win,
+.modal-body .hs-tarot-card .hs-tarot-art-win {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* Strip remaining UI-kit button/pill/badge border-images inside modals */
+.modal-body .hs-flt-btn,
+.modal-body .gs-bulk-pill,
+.modal-body .gv-slot-tab,
+.modal-body .gv-tier-pill-btn,
+.modal-body .mis-s-tab,
+.modal-body .mis-card-btn {
+  border-image: none !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(201, 169, 110, 0.22) !important;
+  border-radius: 2px !important;
+  color: var(--er-ivory) !important;
+  box-shadow: none !important;
+}
+.modal-body .hs-flt-btn.active,
+.modal-body .hs-flt-btn.hs-grid-toggle,
+.modal-body .hs-flt-btn.hs-grid-toggle.active,
+.modal-body .gs-bulk-pill.active,
+.modal-body .gv-slot-tab.active,
+.modal-body .gv-tier-pill-btn.active,
+.modal-body .mis-s-tab.active {
+  border-image: none !important;
+  background: rgba(201, 169, 110, 0.18) !important;
+  border-color: var(--er-gold-hi) !important;
+  color: var(--er-gold-hi) !important;
+}
+.modal-body .hs-drawer-arm {
+  border-image: none !important;
+  background: linear-gradient(180deg, #7d2631 0%, #561720 100%) !important;
+  border: 1px solid rgba(196, 84, 96, 0.65) !important;
+  border-radius: 2px !important;
+  color: #f6dde0 !important;
+}
+.modal-body .ns-btn-cyan {
+  border-image: none !important;
+  background: rgba(201, 169, 110, 0.12) !important;
+  border: 1px solid rgba(201, 169, 110, 0.52) !important;
+  border-radius: 2px !important;
+  color: var(--er-gold-hi) !important;
+  box-shadow: none !important;
+}
+.modal-body .gv-eq-ico-wrap {
+  background-image: none !important;
+  background: rgba(14, 14, 17, 0.9) !important;
+  border: 1px solid rgba(201, 169, 110, 0.32) !important;
+  border-radius: 2px !important;
+}
+.modal-body .mis-claim-all-btn {
+  border-image: none !important;
+  background: linear-gradient(180deg, #d7b87d 0%, #b59254 100%) !important;
+  background-image: linear-gradient(180deg, #d7b87d 0%, #b59254 100%) !important;
+  border: 1px solid var(--er-gold-hi) !important;
+  border-radius: 2px !important;
+  color: #121317 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.modal-body .gs-upgrade-btn:disabled {
+  background-image: none !important;
+  border-image: none !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: var(--er-muted) !important;
+}
+
+/* Strip remaining old Shrine/Vault/Sky photo backdrops inside modal tabs */
+.modal-body .growth-sanctuary-wrap,
+.modal-body .growth-sanctuary-wrap.gs2-wrap,
+.modal-body .gear-sanctuary-wrap,
+.modal-body .gear-sanctuary-wrap.gr2-wrap,
+.modal-body .dng-sanctuary-wrap,
+.modal-body .mis-sanctuary-wrap,
+.modal-body .util-sanctuary-wrap,
+.modal-body .util-sanctuary-wrap.vault-bg {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* ---------- 11. ELDEN RING UNIFIED PANELS & CARDS (NO CHAMFERED/NOTCHED CORNERS) ---------- */
+.modal-body .gs2-port-svg {
+  display: none !important;
+}
+.modal-body .gs2-port-img {
+  border-radius: 50% !important;
+  border: 1.5px solid var(--er-gold) !important;
+  box-shadow: 0 0 12px rgba(201, 169, 110, 0.24) !important;
+}
+.modal-body .sm2-forge-hero-banner,
+.modal-body .sm2-rates-panel,
+.modal-body .dn2-promo-bar,
+.modal-body .dn2-promo-dossier,
+.modal-body .dn2-trait-console,
+.modal-body .cx-summary-bar,
+.modal-body .cx-inspector,
+.modal-body .rv-slots-section,
+.modal-body .gr2-codex-bar {
+  clip-path: none !important;
+  border-radius: 1px !important;
+  border: 1px solid rgba(201, 169, 110, 0.26) !important;
+  border-top: 1px solid rgba(234, 214, 171, 0.42) !important;
+  background-color: rgba(15, 14, 17, 0.9) !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(8, 8, 10, 0.72),
+    inset 0 0 0 4px rgba(201, 169, 110, 0.1),
+    0 8px 24px rgba(0, 0, 0, 0.56) !important;
+}
+.modal-body .sm2-rail-card,
+.modal-body .gs2-row,
+.modal-body .gr2-eq-card,
+.modal-body .dn2-raid-card,
+.modal-body .dn2-trait-plate,
+.modal-body .cx-hero-card,
+.modal-body .rv-ped-card,
+.modal-body .df2-obj-box {
+  clip-path: none !important;
+  border-radius: 1px !important;
+  border: 1px solid rgba(201, 169, 110, 0.22) !important;
+  background-color: rgba(17, 16, 19, 0.88) !important;
+  box-shadow: inset 0 1px 0 rgba(234, 214, 171, 0.08) !important;
+}
+.modal-body .sm2-rail-card.is-active,
+.modal-body .dn2-raid-card.is-active,
+.modal-body .cx-hero-card.selected,
+.modal-body .rv-ped-card.equipped {
+  border-color: var(--er-gold) !important;
+  border-left: 2px solid var(--er-gold-hi) !important;
+  background-color: rgba(32, 27, 21, 0.92) !important;
+}
+/* Defeat overlay card lives outside .modal-body */
+.df2-card {
+  clip-path: none !important;
+  border-radius: 1px !important;
+  background: linear-gradient(180deg, rgba(24, 16, 18, 0.96), rgba(12, 11, 13, 0.98)) !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(201, 169, 110, 0.68) !important;
+  border-bottom: 1px solid rgba(196, 84, 96, 0.56) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.86) !important;
+}
+.df2-orn {
+  display: none !important;
+}
+.df2-art-sock {
+  clip-path: none !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(196, 84, 96, 0.65) !important;
+}
+.df2-obj-box,
+.df2-stat,
+.df2-advice,
+.df2-bar-track,
+.df2-cause,
+.df2-jump-btn {
+  clip-path: none !important;
+  border-radius: 1px !important;
+}
+
+/* ---------- 12. ZERO HOVER CLIPPING — CALM ELDEN RING HOVER GLOW + SAFE PADDING ---------- */
+/* Stop buttons, pills, tabs, rows & cards inside overflow-clipped containers from hopping up and slicing their top border */
+.modal-body .hs-flt-btn:hover,
+.modal-body .hs-subtab-btn:hover,
+.modal-body .dn2-tab-btn:hover,
+.modal-body .dng-subtab-btn:hover,
+.modal-body .cx-fac-tab:hover,
+.modal-body .gs-bulk-pill:hover,
+.modal-body .gv-slot-tab:hover,
+.modal-body .gv-tier-pill-btn:hover,
+.modal-body .mis-s-tab:hover,
+.modal-body .mis-card-btn:hover,
+.modal-body .us-pill-btn:hover,
+.modal-body .hb-tier-pill:hover,
+.modal-body .oc-node:hover,
+.modal-body .ct-lock-btn:hover,
+.modal-body .ct-reroll-btn:hover:not(:disabled),
+.modal-body .dn2-wbg-claim:hover,
+.modal-body .gs2-bulk-btn:hover,
+.modal-body .gs2-auto-btn:hover:not(:disabled),
+.modal-body .gs2-up-btn:hover:not(:disabled),
+.modal-body .dn2-act-btn:hover:not(:disabled),
+.modal-body .dn2-pd-traits:hover,
+.modal-body .dn2-pd-cta:hover:not(:disabled),
+.modal-body .dn2-auto-btn:hover:not(:disabled),
+.modal-body .cx-cta-sec:hover,
+.modal-body .rv-btn:hover:not(:disabled),
+.modal-body .hs-plate-btn:hover:not(:disabled),
+.modal-body .hs-tarot-card:hover,
+.modal-body .hs-tarot-card.active,
+.modal-body .hs-hero-tile:hover,
+.modal-body .hs-hero-tile.selected,
+.modal-body .hs-sq-slot:hover,
+.modal-body .hs-sq-slot.armed,
+.modal-body .cx-hero-card:hover,
+.modal-body .cx-hero-card.selected,
+.modal-body .rv-ped-card:hover,
+.modal-body .rv-slot-banner.filled:hover,
+.modal-body .gr2-tile:hover:not(.is-locked),
+.modal-body .gr2-tile.is-selected,
+.modal-body .gv-relic-card:hover:not(:disabled),
+.modal-body .gv-tier-pill-btn.active,
+.modal-body .gs-tarot-card:hover,
+.modal-body .gs-tarot-card.active,
+.modal-body .ev7d-card.claimable,
+.modal-body .dng-portal-card:hover,
+.modal-body .dng-p-act:hover:not(:disabled),
+.modal-body .gv-act-btn:hover:not(:disabled),
+.modal-body .gs-upgrade-btn:hover:not(:disabled),
+.modal-body .us-plate-btn:hover:not(:disabled),
+.modal-body .sv-pull-btn:hover:not(:disabled),
+.modal-body .sv-pack-card:hover,
+.modal-body .sv-pack-buy:hover:not(:disabled),
+.modal-body .pf-hero-slot:hover,
+.modal-body .pf-av-opt:hover,
+.modal-body .pfe-av-btn:hover,
+.ev7d-card.claimable,
+.df2-jump-btn:hover,
+.df2-cta:hover {
+  transform: none !important;
+}
+/* Give horizontal & vertical scroll bars breathing room so top borders / glow rings never clip */
+.modal-body .hs-filter-bar,
+.modal-body .cx-fac-tabs,
+.modal-body .dn2-tabs,
+.modal-body .hs-roster-ribbon,
+.modal-body .hs-drawer-grid,
+.modal-body .sm2-rail,
+.modal-body .dn2-raid-rail,
+.modal-body .dn2-wb-ladder {
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+.modal-body .hs-flt-btn:hover {
+  border-color: var(--er-gold-hi) !important;
+  background: rgba(201, 169, 110, 0.14) !important;
+  color: var(--er-ivory) !important;
+}
+.modal-body .hs-flt-btn:active {
+  transform: none !important;
+  filter: brightness(0.92);
+}
+
+/* ---------- 13. GLOBAL OVERLAY UI-KIT PURGE (SUMMON REVEAL, UNLOCK, DEFEAT, EVENT 7D) ---------- */
+/* Lifts unified Elden Ring button/pill overrides outside .modal-body so zero pixel plates leak */
+.ns-plate-gold,
+.ul-btn.primary,
+.df2-cta.ns-plate-gold {
+  border-image: none !important;
+  border: 1px solid var(--er-gold-hi) !important;
+  border-radius: 2px !important;
+  padding: 7px 16px;
+  background: linear-gradient(180deg, #d7b87d 0%, #b59254 100%) !important;
+  background-image: linear-gradient(180deg, #d7b87d 0%, #b59254 100%) !important;
+  color: #121317 !important;
+  box-shadow: 0 2px 12px rgba(201, 169, 110, 0.24) !important;
+  text-shadow: none !important;
+}
+.ns-plate-gold span,
+.ns-plate-gold b {
+  color: #121317 !important;
+  text-shadow: none !important;
+}
+.ns-plate-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: none !important;
+}
+
+.ns-plate-ivory,
+.ul-btn.secondary {
+  border-image: none !important;
+  border: 1px solid rgba(201, 169, 110, 0.44) !important;
+  border-radius: 2px !important;
+  padding: 7px 16px;
+  background: rgba(201, 169, 110, 0.08) !important;
+  background-image: none !important;
+  color: var(--er-ivory) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.ns-plate-ivory span {
+  color: var(--er-ivory) !important;
+  text-shadow: none !important;
+}
+.ns-plate-ivory:hover:not(:disabled) {
+  background: rgba(201, 169, 110, 0.18) !important;
+  border-color: var(--er-gold-hi) !important;
+  transform: none !important;
+}
+
+.ns-plate-crimson,
+.ul-btn.crimson {
+  border-image: none !important;
+  border: 1px solid rgba(196, 84, 96, 0.65) !important;
+  border-radius: 2px !important;
+  padding: 7px 16px;
+  background: linear-gradient(180deg, #7d2631 0%, #561720 100%) !important;
+  background-image: linear-gradient(180deg, #7d2631 0%, #561720 100%) !important;
+  color: var(--er-crimson-hi) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.ns-plate-crimson span {
+  color: var(--er-crimson-hi) !important;
+  text-shadow: none !important;
+}
+.ns-plate-crimson:hover:not(:disabled) {
+  filter: brightness(1.14);
+  transform: none !important;
+}
+
+.ns-pill-idle {
+  border-image: none !important;
+  border: 1px solid rgba(201, 169, 110, 0.28) !important;
+  border-radius: 2px !important;
+  padding: 6px 14px;
+  background: rgba(20, 19, 22, 0.88) !important;
+  background-image: none !important;
+  color: var(--er-ivory) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.ns-pill-idle span {
+  color: var(--er-ivory) !important;
+  text-shadow: none !important;
+}
+.ns-pill-idle:hover:not(:disabled) {
+  border-color: var(--er-gold-hi) !important;
+  background: rgba(201, 169, 110, 0.14) !important;
+  transform: none !important;
+}
+
+.ns-pill-active {
+  border-image: none !important;
+  border: 1px solid var(--er-gold) !important;
+  border-radius: 2px !important;
+  padding: 6px 14px;
+  background: rgba(201, 169, 110, 0.2) !important;
+  background-image: none !important;
+  color: var(--er-gold-hi) !important;
+  box-shadow: inset 0 -2px 0 var(--er-gold) !important;
+  text-shadow: none !important;
+}
+.ns-pill-active span {
+  color: var(--er-gold-hi) !important;
+  text-shadow: none !important;
+}
+
+.ns-btn-gold {
+  border-image: none !important;
+  border: 1px solid var(--er-gold-hi) !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #d7b87d 0%, #b59254 100%) !important;
+  color: #121317 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.ns-btn-crimson {
+  border-image: none !important;
+  border: 1px solid rgba(196, 84, 96, 0.65) !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #7d2631 0%, #561720 100%) !important;
+  color: var(--er-crimson-hi) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.ns-btn-cyan {
+  border-image: none !important;
+  border: 1px solid rgba(201, 169, 110, 0.5) !important;
+  border-radius: 2px !important;
+  background: rgba(201, 169, 110, 0.12) !important;
+  color: var(--er-gold-hi) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.sr-act-btn {
+  font-family: var(--font-title) !important;
+  letter-spacing: 0.1em !important;
 }
 
 /* ---------- 7. RESPONSIVE ---------- */

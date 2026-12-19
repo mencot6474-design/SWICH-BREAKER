@@ -1317,11 +1317,11 @@ function renderHeroModal(stats, tab) {
           <div class="hs-ribbon-wrap">
             <button class="hs-ribbon-nav" id="hs-rib-prev" type="button" aria-label="Scroll roster left">
               <svg viewBox="0 0 24 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <polygon points="5,1 19,1 23,5 23,49 19,53 5,53 1,49 1,5" fill="#101526" stroke="#d8ad4e" stroke-width="1.4"/>
-                <polygon points="6.5,3.5 17.5,3.5 20.5,6.5 20.5,47.5 17.5,50.5 6.5,50.5 3.5,47.5 3.5,6.5" fill="none" stroke="rgba(255,226,138,0.24)" stroke-width="0.9"/>
-                <polygon points="12,7 14,9.5 12,12 10,9.5" fill="#ffd95a"/>
-                <polygon points="12,42 14,44.5 12,47 10,44.5" fill="#ffd95a"/>
-                <polygon points="15.5,19.5 7.5,27 15.5,34.5 14,27" fill="#ffe28a" stroke="#080b14" stroke-width="0.8"/>
+                <polygon points="5,1 19,1 23,5 23,49 19,53 5,53 1,49 1,5" fill="#161517" stroke="#c9a96e" stroke-width="1.2"/>
+                <polygon points="6.5,3.5 17.5,3.5 20.5,6.5 20.5,47.5 17.5,50.5 6.5,50.5 3.5,47.5 3.5,6.5" fill="none" stroke="rgba(201,169,110,0.2)" stroke-width="0.8"/>
+                <polygon points="12,7 14,9.5 12,12 10,9.5" fill="#c9a96e"/>
+                <polygon points="12,42 14,44.5 12,47 10,44.5" fill="#c9a96e"/>
+                <polygon points="15.5,19.5 7.5,27 15.5,34.5 14,27" fill="#ead6ab" stroke="#0d0d10" stroke-width="0.8"/>
               </svg>
             </button>
             <div class="hs-roster-ribbon" id="hs-roster-ribbon">
@@ -1341,11 +1341,11 @@ function renderHeroModal(stats, tab) {
             </div>
             <button class="hs-ribbon-nav" id="hs-rib-next" type="button" aria-label="Scroll roster right">
               <svg viewBox="0 0 24 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <polygon points="5,1 19,1 23,5 23,49 19,53 5,53 1,49 1,5" fill="#101526" stroke="#d8ad4e" stroke-width="1.4"/>
-                <polygon points="6.5,3.5 17.5,3.5 20.5,6.5 20.5,47.5 17.5,50.5 6.5,50.5 3.5,47.5 3.5,6.5" fill="none" stroke="rgba(255,226,138,0.24)" stroke-width="0.9"/>
-                <polygon points="12,7 14,9.5 12,12 10,9.5" fill="#ffd95a"/>
-                <polygon points="12,42 14,44.5 12,47 10,44.5" fill="#ffd95a"/>
-                <polygon points="8.5,19.5 16.5,27 8.5,34.5 10,27" fill="#ffe28a" stroke="#080b14" stroke-width="0.8"/>
+                <polygon points="5,1 19,1 23,5 23,49 19,53 5,53 1,49 1,5" fill="#161517" stroke="#c9a96e" stroke-width="1.2"/>
+                <polygon points="6.5,3.5 17.5,3.5 20.5,6.5 20.5,47.5 17.5,50.5 6.5,50.5 3.5,47.5 3.5,6.5" fill="none" stroke="rgba(201,169,110,0.2)" stroke-width="0.8"/>
+                <polygon points="12,7 14,9.5 12,12 10,9.5" fill="#c9a96e"/>
+                <polygon points="12,42 14,44.5 12,47 10,44.5" fill="#c9a96e"/>
+                <polygon points="8.5,19.5 16.5,27 8.5,34.5 10,27" fill="#ead6ab" stroke="#0d0d10" stroke-width="0.8"/>
               </svg>
             </button>
           </div>

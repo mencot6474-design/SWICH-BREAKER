@@ -19,7 +19,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="src/core/errorBoundary.js"></script>
   <link rel="stylesheet" href="styles/assets.css" />
   <link rel="stylesheet" href="styles/base.css" />
@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="styles/settings-modal.css" />
   <link rel="stylesheet" href="styles/modal-frame-elden.css" />
   <link rel="stylesheet" href="styles/realm-social.css" />
+  <link rel="stylesheet" href="styles/hud-elden.css" />
 </head>
 <body>
 <div id="game-root">
@@ -666,23 +667,6 @@
       <line class="ts-rail" x1="0" y1="2" x2="360" y2="2" stroke="url(#ts-gold)" stroke-width="1.8" />
       <line class="ts-rail" x1="0" y1="34" x2="360" y2="34" stroke="url(#ts-gold)" stroke-width="1.6" />
       <rect x="2" y="5.5" width="356" height="25" fill="none" stroke="rgba(232,190,104,0.22)" stroke-width="0.85" />
-    </svg>
-    <svg class="toast-wing toast-wing-l" viewBox="0 0 22 42" aria-hidden="true">
-      <!-- Solid obsidian wing backing seamlessly joined to plate (zero gap!) -->
-      <path d="M22,5 L14,5 L10,3 L2,21 L10,39 L14,37 L22,37 Z" fill="#14100d" />
-      <!-- Outer Forged Gold Bevel -->
-      <path d="M22,5 L14,5 L10,3 L2,21 L10,39 L14,37 L22,37" fill="none" stroke="#e2b556" stroke-width="1.5" />
-      <!-- Inner Gold Filigree Chevron -->
-      <path d="M18,9.5 L12,9.5 L7.5,21 L12,32.5 L18,32.5" fill="none" stroke="rgba(255,228,162,0.48)" stroke-width="1" />
-      <polygon class="ts-gem" points="3.5,21 8,16.5 11.5,21 8,25.5" fill="#e63946" stroke="#fff2c4" stroke-width="0.9" />
-    </svg>
-    <svg class="toast-wing toast-wing-r" viewBox="0 0 22 42" aria-hidden="true">
-      <g transform="translate(22,0) scale(-1,1)">
-        <path d="M22,5 L14,5 L10,3 L2,21 L10,39 L14,37 L22,37 Z" fill="#14100d" />
-        <path d="M22,5 L14,5 L10,3 L2,21 L10,39 L14,37 L22,37" fill="none" stroke="#e2b556" stroke-width="1.5" />
-        <path d="M18,9.5 L12,9.5 L7.5,21 L12,32.5 L18,32.5" fill="none" stroke="rgba(255,228,162,0.48)" stroke-width="1" />
-        <polygon class="ts-gem" points="3.5,21 8,16.5 11.5,21 8,25.5" fill="#e63946" stroke="#fff2c4" stroke-width="0.9" />
-      </g>
     </svg>
     <div class="toast-content" id="toast-content"></div>
   </div>

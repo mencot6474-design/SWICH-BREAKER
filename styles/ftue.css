@@ -27,7 +27,7 @@
     circle at var(--ftue-spot-x, 50%) var(--ftue-spot-y, 50%),
     rgba(255, 232, 160, 0.12) 0px,
     rgba(0, 0, 0, 0) var(--ftue-spot-r, 60px),
-    rgba(6, 5, 14, 0.54) calc(var(--ftue-spot-r, 60px) + 96px),
+    rgba(8, 8, 9, 0.54) calc(var(--ftue-spot-r, 60px) + 96px),
     rgba(4, 3, 10, 0.68) 100%
   );
 }
@@ -37,7 +37,7 @@
 }
 #ftue-layer.is-intro .ftue-vignette {
   opacity: 1;
-  background: radial-gradient(circle at 50% 48%, rgba(16, 14, 32, 0.28) 0%, rgba(5, 4, 12, 0.66) 78%);
+  background: radial-gradient(circle at 50% 48%, rgba(17, 17, 18, 0.28) 0%, rgba(5, 4, 12, 0.66) 78%);
 }
 
 /* High-Contrast Animated Gauntlet Finger Pointer anchored pixel-exact on target edge */
@@ -154,9 +154,9 @@
   font-size: 7px;
   font-weight: 700;
   letter-spacing: 0.7px;
-  color: #0b101a;
+  color: #101011;
   background: linear-gradient(180deg, #e8ffff 0%, #5df2ff 100%);
-  border: 1.5px solid #0e1726;
+  border: 1.5px solid #161617;
   border-radius: 3px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 12px rgba(93, 242, 255, 0.65);
   white-space: nowrap;
@@ -266,9 +266,10 @@
   white-space: nowrap;
 }
 .ftue-sp-name {
-  font-size: 7.5px;
+  font-family: var(--font-title);
+  font-size: 8px;
   font-weight: 700;
-  letter-spacing: 0.9px;
+  letter-spacing: 0.12em;
   color: #140d07;
 }
 .ftue-sp-role {
@@ -325,10 +326,12 @@
 }
 
 .ftue-title {
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-title);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: #fff7df;
-  text-shadow: 0 1px 0 #090814;
+  text-shadow: 0 1px 0 #0a0a0b;
   line-height: 1.28;
 }
 .ftue-whisper.is-celebrate .ftue-title {

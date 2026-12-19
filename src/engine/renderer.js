@@ -1238,7 +1238,7 @@ function render() {
       ctx.globalAlpha = Math.min(1, p.life / (p.maxLife * 0.45));
       if (p.size !== lastFontSize) {
         lastFontSize = p.size;
-        ctx.font = `700 ${p.size}px 'Silkscreen', monospace`;
+        ctx.font = `600 ${p.size}px 'Cinzel', Georgia, serif`;
       }
       const px = Math.round(p.x), py = Math.round(p.y);
       ctx.strokeText(p.text, px, py);

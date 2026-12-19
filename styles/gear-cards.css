@@ -39,7 +39,7 @@
   max-width: 96%;
   color: var(--ink-on-dark);
   text-align: center;
-  text-shadow: 0 1px 3px #070812;
+  text-shadow: 0 1px 3px #09090a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -49,7 +49,7 @@
   font-size: 8px;
   font-weight: 700;
   color: #66ffb8;
-  text-shadow: 0 1px 2px #070812;
+  text-shadow: 0 1px 2px #09090a;
 }
 .gv-merge-wrap {
   width: 86%;
